@@ -11,13 +11,16 @@
 [ext_resource type="Texture2D" uid="uid://cx05ba3p6sa52" path="res://UI/Skills/Special/Sweep.tres" id="9_bcist"]
 [ext_resource type="Texture2D" uid="uid://6316to4lrq2p" path="res://UI/Skills/Special/FlameStrike.tres" id="10_ha6vq"]
 [ext_resource type="Texture2D" uid="uid://yb4vu57jqh5e" path="res://UI/Skills/Special/PoisonStrike.tres" id="11_2e6g7"]
-[ext_resource type="Texture2D" uid="uid://clnt1lyxb46m" path="res://UI/Skills/Special/Disarm.tres" id="12_ph8pw"]
+[ext_resource type="Texture2D" uid="uid://clnt1lyxb46m" path="res://UI/Skills/Special/DrowsyStrike.tres" id="12_ph8pw"]
 [ext_resource type="Script" uid="uid://dv5p2avsmmjw8" path="res://UI/Skills/back.gd" id="13_ha6vq"]
 [ext_resource type="Resource" path="res://UI/Skills/data/skill_heavy_strike.tres" id="sd_heavy"]
 [ext_resource type="Resource" path="res://UI/Skills/data/skill_titan_cleave.tres" id="sd_titan"]
 [ext_resource type="Resource" path="res://UI/Skills/data/skill_flurry.tres" id="sd_flurry"]
 [ext_resource type="Resource" path="res://UI/Skills/data/skill_execute.tres" id="sd_exec"]
 [ext_resource type="Resource" path="res://UI/Skills/data/skill_sweep.tres" id="sd_sweep"]
+[ext_resource type="Resource" path="res://UI/Skills/data/skill_flame_strike.tres" id="sd_flame"]
+[ext_resource type="Resource" path="res://UI/Skills/data/skill_poison_strike.tres" id="sd_poison"]
+[ext_resource type="Resource" path="res://UI/Skills/data/skill_drowsy_strike.tres" id="sd_drowsy"]
 [ext_resource type="Script" path="res://UI/Skills/skill_tree.gd" id="14_tree"]
 
 [node name="SkillTree" type="Control" unique_id=1337796242]
@@ -156,6 +159,7 @@ offset_right = 41.0
 offset_bottom = -34.0
 disabled = true
 texture_normal = ExtResource("10_ha6vq")
+skill_data = ExtResource("sd_flame")
 
 [node name="PoisonStrike" parent="Panel/SweepStrike/FlameStrike" unique_id=1108118477 instance=ExtResource("1_sksvy")]
 layout_mode = 0
@@ -165,8 +169,9 @@ offset_right = 86.0
 offset_bottom = -38.0
 disabled = true
 texture_normal = ExtResource("11_2e6g7")
+skill_data = ExtResource("sd_poison")
 
-[node name="Disarm" parent="Panel/SweepStrike/FlameStrike" unique_id=68079483 instance=ExtResource("1_sksvy")]
+[node name="DrowsyStrike" parent="Panel/SweepStrike/FlameStrike" unique_id=68079483 instance=ExtResource("1_sksvy")]
 layout_mode = 0
 offset_left = -54.0
 offset_top = -76.0
@@ -174,6 +179,7 @@ offset_right = -14.0
 offset_bottom = -36.0
 disabled = true
 texture_normal = ExtResource("12_ph8pw")
+skill_data = ExtResource("sd_drowsy")
 
 [node name="BackButton" type="Button" parent="." unique_id=621004857]
 layout_mode = 0

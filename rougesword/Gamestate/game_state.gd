@@ -16,11 +16,11 @@ var run_complete: bool = false     # true once the boss node is reached
 var map_intro_done: bool = false   # the map's scroll-down intro plays once per run
 
 #Player stats carried over between encounters
-var player_max_health: int = 10
-var player_health: int = 10
+var player_max_health: int = 20
+var player_health: int = 20
 
 var player_gold: int = 0
-var player_skillpts: int = 0
+var player_skillpts: int = 1
 var player_xp: int = 0
 var player_max_xp: int = 10
 var player_level: int = 1

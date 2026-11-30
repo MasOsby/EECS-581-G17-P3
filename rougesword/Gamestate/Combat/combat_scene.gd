@@ -23,6 +23,7 @@ var _player: Player
 var _player_sprite: AnimatedSprite2D
 var _player_bar: TextureProgressBar
 var _player_hp_label: Label
+var _player_status_row: HBoxContainer
 var _player_xp: TextureProgressBar
 var _player_xp_label: Label
 var _turn_label: Label
@@ -57,6 +58,13 @@ func _ready() -> void:
 		wave[i].health_changed.connect(_on_enemy_health_changed.bind(i))
 
 	_build_scene(encounter)
+	_player.statuses_changed.connect(_refresh_statuses.bind(_player_status_row, _player))
+	for slot in _slots:
+		slot["enemy"].statuses_changed.connect(_refresh_statuses.bind(slot["status_row"], slot["enemy"]))
+		# Intent text shows damage, which drowsy changes, so refresh on both.
+		slot["enemy"].intent_changed.connect(_refresh_intent.bind(slot))
+		slot["enemy"].statuses_changed.connect(_refresh_intent.bind(slot))
+		_refresh_intent(slot)
 	_update_bar(_player_bar, _player_hp_label, _player.health, _player.max_health, "HP")
 	_update_bar(_player_xp, _player_xp_label, _player.xp, _player.max_xp, "XP")
 	for i in _slots.size():
@@ -95,6 +103,7 @@ func _build_scene(encounter: EncounterData) -> void:
 	name_p.add_theme_color_override("font_outline_color", Color.BLACK)
 	name_p.add_theme_constant_override("outline_size", 6)
 	add_child(name_p)
+	_player_status_row = _make_status_row(Vector2(bar_x, player_body.position.y - 42))
 
 	var positions := _enemy_positions(encounter.enemies.size())
 	for i in encounter.enemies.size():
@@ -238,6 +247,14 @@ func _make_enemy_slot(index: int, data: EnemyData, enemy: Enemy, x: float) -> Di
 	name_e.add_theme_color_override("font_outline_color", Color.BLACK)
 	name_e.add_theme_constant_override("outline_size", 6)
 	add_child(name_e)
+	var status_row := _make_status_row(Vector2(bar_x, body.position.y - 42))
+	var intent_label := Label.new()
+	intent_label.position = Vector2(bar_x, body.position.y - 64)
+	intent_label.add_theme_font_size_override("font_size", 14)
+	intent_label.add_theme_color_override("font_outline_color", Color.BLACK)
+	intent_label.add_theme_constant_override("outline_size", 5)
+	intent_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(intent_label)
 
 	var hit := Button.new()
 	hit.flat = true
@@ -256,6 +273,8 @@ func _make_enemy_slot(index: int, data: EnemyData, enemy: Enemy, x: float) -> Di
 		"bar": bar,
 		"hp_label": hp_label,
 		"name_label": name_e,
+		"status_row": status_row,
+		"intent_label": intent_label,
 		"hit": hit,
 	}
 
@@ -276,6 +295,40 @@ func _make_bar_label(pos: Vector2) -> Label:
 	label.add_theme_constant_override("outline_size", 6)
 	add_child(label)
 	return label
+
+## A row above a fighter's name that lists its active statuses ("Fire 3").
+func _make_status_row(pos: Vector2) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.position = pos
+	row.add_theme_constant_override("separation", 8)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(row)
+	return row
+
+func _refresh_statuses(row: HBoxContainer, combatant: Combatant) -> void:
+	for child in row.get_children():
+		child.queue_free()
+	for id in Status.ALL:
+		var stacks := combatant.status_stacks(id)
+		if stacks <= 0:
+			continue
+		var label := Label.new()
+		label.text = "%s %d" % [Status.display_name(id), stacks]
+		label.add_theme_font_size_override("font_size", 14)
+		label.add_theme_color_override("font_color", Status.color(id))
+		label.add_theme_color_override("font_outline_color", Color.BLACK)
+		label.add_theme_constant_override("outline_size", 5)
+		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_child(label)
+
+## The enemy's planned action, shown over its head. Hidden once it's dead.
+func _refresh_intent(slot: Dictionary) -> void:
+	var enemy: Enemy = slot["enemy"]
+	var label: Label = slot["intent_label"]
+	label.visible = enemy.alive and enemy.intent != null
+	if label.visible:
+		label.text = enemy.intent.text(enemy)
+		label.add_theme_color_override("font_color", enemy.intent.color())
 
 func _update_bar(bar: TextureProgressBar, label: Label, current: int, maximum: int, prefix: String) -> void:
 	bar.max_value = maximum
@@ -407,6 +460,9 @@ func _take_player_action(animation: StringName, action: Callable) -> void:
 			continue
 		await _play_attack(slot["sprite"])
 		_manager.enemy_attack(enemy)
+		if _manager.turn == CombatManager.Turn.FINISHED:
+			return
+		_manager.enemy_end_turn(enemy)   # its statuses tick (may kill it)
 		if _manager.turn == CombatManager.Turn.FINISHED:
 			return
 		await get_tree().create_timer(0.2).timeout
