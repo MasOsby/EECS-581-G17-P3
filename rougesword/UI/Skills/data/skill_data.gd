@@ -18,8 +18,18 @@ extends Resource
 @export var execute_threshold: float = 0.0   # >0: kills a target at or below this fraction of its max health
 @export var animation: StringName = &"Attack" # swordsman animation to play
 
-## Damage this skill deals to `target` in one hit.
-func damage_against(user_damage: int, target: Combatant) -> int:
+@export_group("Status")
+@export var status_id: StringName = &""      # a Status id (fire, bleed, poison, drowsy); empty = none
+@export var status_stacks: int = 0           # stacks applied to each target that survives the hit(s)
+
+## Damage this skill deals to `target` in one hit. A drowsy user deals half
+## (rounded down); an execute that triggers is a kill, so drowsy doesn't blunt it.
+func damage_against(user: Combatant, target: Combatant) -> int:
 	if execute_threshold > 0.0 and target.health <= int(ceil(target.max_health * execute_threshold)):
 		return target.health
-	return maxi(1, roundi(user_damage * damage_multiplier))
+	var dealt := floori(user.base_damage * damage_multiplier * user.damage_factor())
+	return maxi(0 if user.has_status(Status.DROWSY) else 1, dealt)
+
+## True if this skill inflicts a status.
+func applies_status() -> bool:
+	return status_id != &"" and status_stacks > 0

@@ -7,8 +7,10 @@
 script = ExtResource("1_skill")
 skill_id = &"titan_cleave"
 display_name = "Titan Cleave"
-description = "A devastating cleave for triple damage."
+description = "A heavy blow for double damage that also inflicts 2 bleed."
 icon = ExtResource("2_icon")
 cooldown = 4
-damage_multiplier = 3.0
+damage_multiplier = 2.0
 animation = &"Attack_2"
+status_id = &"bleed"
+status_stacks = 2

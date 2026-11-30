@@ -84,7 +84,7 @@ func cooldown_remaining(skill: SkillData) -> int:
 func is_skill_ready(skill: SkillData) -> bool:
 	return cooldown_remaining(skill) == 0
 
-## Hits the targets with a skill and starts its cooldown.
+## Hits the targets with a skill, applies its status (if any) and starts its cooldown.
 ## Returns false (and does nothing) if the skill is still cooling down.
 func use_skill(skill: SkillData, targets: Array[Enemy]) -> bool:
 	if not is_skill_ready(skill):
@@ -92,7 +92,10 @@ func use_skill(skill: SkillData, targets: Array[Enemy]) -> bool:
 	for _hit in skill.hits:
 		for target in targets:
 			if target.alive:
-				target.take_damage(skill.damage_against(base_damage, target))
+				target.take_damage(skill.damage_against(self, target))
+	if skill.applies_status():
+		for target in targets:
+			target.add_status(skill.status_id, skill.status_stacks)   # no-op on the dead
 	if skill.cooldown > 0:
 		# +1 because the end-of-round tick of the round it was used in doesn't
 		# count: "cooldown 2" means the next 2 turns are blocked.

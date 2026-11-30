@@ -1,7 +1,8 @@
 class_name CombatManager
 extends Node
 ## Runs the turn loop. The swordsman acts once (basic attack or a skill), then
-## every living enemy acts. Skill cooldowns tick down once per round.
+## every living enemy acts. Skill cooldowns tick down once per round, and each
+## combatant's statuses tick at the end of its own turn.
 ## Combat ends when the player dies or every enemy is dead.
 
 signal turn_changed(turn: Turn)
@@ -55,21 +56,36 @@ func player_use_skill(skill: SkillData, target: Enemy) -> bool:
 func _end_player_action() -> void:
 	if all_enemies_dead():
 		_finish(true)
-	else:
-		turn = Turn.ENEMY_TURN
-		turn_changed.emit(turn)
+		return
+	player.end_turn()   # fire / bleed / poison damage, statuses lose a stack
+	if not player.alive:
+		_finish(false)
+		return
+	turn = Turn.ENEMY_TURN
+	turn_changed.emit(turn)
 
 func enemy_attack(attacker: Enemy) -> void:
 	if turn != Turn.ENEMY_TURN or attacker == null or not attacker.alive or not player.alive:
 		return
-	attacker.attack(player)
+	attacker.act(player)
 	if not player.alive:
 		_finish(false)
+
+## Ends one enemy's turn: its statuses tick. The last enemy burning/bleeding
+## to death wins the fight for the player.
+func enemy_end_turn(enemy: Enemy) -> void:
+	if turn != Turn.ENEMY_TURN or enemy == null or not enemy.alive:
+		return
+	enemy.end_turn()
+	if all_enemies_dead():
+		_finish(true)
 
 func end_enemy_round() -> void:
 	if turn != Turn.ENEMY_TURN:
 		return
 	player.tick_cooldowns()
+	for enemy in living_enemies():
+		enemy.plan_intent()   # decide (and show) what each enemy does next
 	turn_indicator += 1
 	turn = Turn.PLAYER_TURN
 	turn_changed.emit(turn)
