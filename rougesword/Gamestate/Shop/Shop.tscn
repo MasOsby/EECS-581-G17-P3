@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://dn7j1wfv4f77w"]
+
+[ext_resource type="Texture2D" uid="uid://b7wu5cqqm4jp0" path="res://assets/UI/Shop/ShopUI/ShopMenu.tres" id="1_8gvc2"]
+[ext_resource type="Script" uid="uid://bwi11k1xjtxyp" path="res://Gamestate/Shop/shop.gd" id="1_gdsx4"]
+[ext_resource type="PackedScene" uid="uid://dx0ig8qd4n8nc" path="res://Gamestate/Shop/SellItem.tscn" id="2_8pnps"]
+[ext_resource type="Texture2D" uid="uid://wmymv7sp5ji1" path="res://assets/UI/gold.tres" id="4_v1r41"]
+
+[node name="Shop" type="Control" unique_id=225521257 node_paths=PackedStringArray("item_container")]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_gdsx4")
+sell_item = ExtResource("2_8pnps")
+item_container = NodePath("HFlowContainer")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1225947861]
+layout_mode = 0
+offset_left = 1.0
+offset_top = -4.0
+offset_right = 640.0
+offset_bottom = 479.0
+texture = ExtResource("1_8gvc2")
+
+[node name="HFlowContainer" type="HFlowContainer" parent="." unique_id=107936516]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 24.0
+offset_right = 332.0
+offset_bottom = 452.0
+theme_override_constants/v_separation = 30
+
+[node name="SHOP" type="Label" parent="." unique_id=288677921]
+layout_mode = 0
+offset_left = 442.0
+offset_top = 4.0
+offset_right = 745.0
+offset_bottom = 114.0
+theme_override_colors/font_color = Color(0.53913665, 0.35059208, 0.11668972, 1)
+theme_override_font_sizes/font_size = 52
+text = "SHOP"
+
+[node name="gold_icon" type="TextureRect" parent="." unique_id=230405795]
+layout_mode = 0
+offset_left = 489.0
+offset_top = 422.0
+offset_right = 529.0
+offset_bottom = 462.0
+texture = ExtResource("4_v1r41")
+
+[node name="player_gold" type="Label" parent="gold_icon" unique_id=2060592972]
+layout_mode = 0
+offset_left = 47.0
+offset_top = 10.0
+offset_right = 87.0
+offset_bottom = 33.0

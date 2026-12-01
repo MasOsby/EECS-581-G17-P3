@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://dx0ig8qd4n8nc"]
+
+[ext_resource type="Script" uid="uid://6rl2h3nc2uxg" path="res://Gamestate/Shop/sell_item.gd" id="1_04eca"]
+[ext_resource type="Texture2D" uid="uid://dwpfh6r3ef2qf" path="res://assets/UI/Shop/ShopUI/ShopBackground.tres" id="1_bvsal"]
+[ext_resource type="Texture2D" uid="uid://c2wyv17gn2emo" path="res://assets/UI/Shop/gold_icon.tres" id="2_04eca"]
+[ext_resource type="Texture2D" uid="uid://bl3jm7ijuolcy" path="res://assets/UI/Shop/Items/Potion_Small.tres" id="2_m1kks"]
+
+[node name="SellItem" type="Control" unique_id=281298683 node_paths=PackedStringArray("item")]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_04eca")
+item = NodePath("Background/Item")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1615797955]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_bvsal")
+
+[node name="ColorRect" type="ColorRect" parent="Background" unique_id=684047929]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 51.0
+offset_bottom = 53.0
+color = Color(0.55674803, 0.99999994, 0.9962395, 1)
+
+[node name="Price" type="Label" parent="Background" unique_id=577204182]
+layout_mode = 0
+offset_left = 27.0
+offset_top = 61.0
+offset_right = 67.0
+offset_bottom = 84.0
+theme_override_colors/font_color = Color(0.37847516, 0.2002522, 0.03457131, 1)
+text = "10"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GoldIcon" type="TextureRect" parent="Background/Price" unique_id=881271031]
+layout_mode = 0
+offset_left = -25.0
+offset_top = 3.0
+offset_right = -8.0
+offset_bottom = 20.0
+texture = ExtResource("2_04eca")
+expand_mode = 1
+
+[node name="Item" type="TextureRect" parent="Background" unique_id=162042790]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 10.0
+offset_right = 49.0
+offset_bottom = 50.0
+texture = ExtResource("2_m1kks")
