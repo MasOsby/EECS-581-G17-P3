@@ -24,10 +24,10 @@ const TYPE_WEIGHTS := {"fight": 60, "shop": 25, "rest": 15}
 #const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_brute_one_archer.tres"
 #const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/two_brute.tres"
 #const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_bat_two_archer.tres"
-const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_brute_one_archer_one_bat.tres"
+#const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_brute_one_archer_one_bat.tres"
 #const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_brute_two_archer.tres"
 #const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/three_brute.tres"
-#const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_bat.tres"
+const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_bat.tres"
 
 
 ## Encounters now use an attached difficulty value present in the encounter's .tres file
