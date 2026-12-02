@@ -12,21 +12,40 @@ const JITTER_X := 16.0
 const JITTER_Y := 14.0
 const TYPE_WEIGHTS := {"fight": 60, "shop": 25, "rest": 15}
 
-const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_bat.tres"
-# Can switch to test an encounter.
-#const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/three_brutes.tres"
-#const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/brute_and_bat.tres"
+# Can switch to test an encounter. Uncomment exactly one.
+#const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_bat.tres"
+#const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/two_bat.tres"
+#const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_brute.tres"
+#const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_archer.tres"
+#const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_bat_one_archer.tres"
+#const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/three_bat.tres"
+#const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_brute_one_bat.tres"
+#const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/two_bat_one_archer.tres"
+#const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_brute_one_archer.tres"
+#const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/two_brute.tres"
+#const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_bat_two_archer.tres"
+const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_brute_one_archer_one_bat.tres"
+#const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_brute_two_archer.tres"
+#const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/three_brute.tres"
+#const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_bat.tres"
 
 
 ## Encounters now use an attached difficulty value present in the encounter's .tres file
 ## That difficulty is used to roll an encounter near difficulty that current stage should have.
 const ENCOUNTER_PATHS := [
 	"res://Combatant/Enemy/encounters/one_bat.tres",
-	"res://Combatant/Enemy/encounters/two_bats.tres",
+	"res://Combatant/Enemy/encounters/two_bat.tres",
+	#"res://Combatant/Enemy/encounters/one_archer.tres", #currently not included, want archer to have friends
 	"res://Combatant/Enemy/encounters/one_brute.tres",
-	"res://Combatant/Enemy/encounters/three_bats.tres",
-	"res://Combatant/Enemy/encounters/brute_and_bat.tres",
-	"res://Combatant/Enemy/encounters/two_brutes.tres",
+	"res://Combatant/Enemy/encounters/one_bat_one_archer.tres",
+	"res://Combatant/Enemy/encounters/three_bat.tres",
+	"res://Combatant/Enemy/encounters/one_brute_one_bat.tres",
+	"res://Combatant/Enemy/encounters/two_bat_one_archer.tres",
+	"res://Combatant/Enemy/encounters/one_brute_one_archer.tres",
+	"res://Combatant/Enemy/encounters/two_brute.tres",
+	"res://Combatant/Enemy/encounters/one_bat_two_archer.tres",
+	"res://Combatant/Enemy/encounters/one_brute_one_archer_one_bat.tres",
+	"res://Combatant/Enemy/encounters/one_brute_two_archer.tres",
 ]
 
 ##Encounters are selected by tier vs difficulty within a range
