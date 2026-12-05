@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ShopItemData" format=3 uid="uid://b67gloe17b3ak"]
+
+[ext_resource type="Texture2D" uid="uid://c6qv6qnesx1ig" path="res://assets/UI/Shop/Items/Energy_Up_Large.tres" id="1_3n4qq"]
+[ext_resource type="Script" uid="uid://bjmartpa153wh" path="res://Gamestate/Shop/shop_item_data.gd" id="1_n8it3"]
+[ext_resource type="PackedScene" uid="uid://8gtdljvpbhmy" path="res://UI/HUD/Inventory/item.tscn" id="2_60urd"]
+
+[resource]
+script = ExtResource("1_n8it3")
+item_name = "Big Energy Up"
+icon = ExtResource("1_3n4qq")
+item_scene = ExtResource("2_60urd")
+energy_gain = 3
+metadata/_custom_type_script = "uid://bjmartpa153wh"

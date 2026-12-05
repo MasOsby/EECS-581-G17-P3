@@ -243,6 +243,8 @@ func _arrive(id: int) -> void:
 		"boss":
 			GameState.run_complete = true
 			GameState.change_state(GameState.State.VICTORY)
+		"shop":
+			GameState.change_state(GameState.State.SHOP)
 		_:
 			# Shops and rests aren't built yet (Sprint 3): show a note and move on.
 			_refresh()

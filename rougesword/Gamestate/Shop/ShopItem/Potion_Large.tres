@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ShopItemData" format=3 uid="uid://65avd5d3kbvp"]
+
+[ext_resource type="Script" uid="uid://bjmartpa153wh" path="res://Gamestate/Shop/shop_item_data.gd" id="1_gpbrk"]
+[ext_resource type="Texture2D" uid="uid://bqv2ilq2bahhj" path="res://assets/UI/Shop/Items/Potion_Big.tres" id="1_j1n78"]
+[ext_resource type="PackedScene" uid="uid://8gtdljvpbhmy" path="res://UI/HUD/Inventory/item.tscn" id="2_peupr"]
+
+[resource]
+script = ExtResource("1_gpbrk")
+item_name = "Large Potion"
+icon = ExtResource("1_j1n78")
+item_scene = ExtResource("2_peupr")
+health_gain = 20
+metadata/_custom_type_script = "uid://bjmartpa153wh"

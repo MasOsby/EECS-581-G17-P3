@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://8gtdljvpbhmy"]
+
+[ext_resource type="Script" uid="uid://d0avhutu41lqp" path="res://UI/HUD/Inventory/item.gd" id="1_o8mec"]
+[ext_resource type="Texture2D" uid="uid://d3sj07qoq7pl5" path="res://assets/UI/Shop/Items/Potion_Regular.tres" id="2_e2thw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_52mas"]
+size = Vector2(34, 33)
+
+[node name="Item" type="Area2D" unique_id=1513333323 node_paths=PackedStringArray("sprite")]
+modulate = Color(3.946722e-06, 0.81967616, 0.4452811, 1)
+script = ExtResource("1_o8mec")
+item_name = "Health Potion"
+icon = ExtResource("2_e2thw")
+sprite = NodePath("Sprite2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=387594009]
+texture = ExtResource("2_e2thw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1573611513]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_52mas")

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ShopItemData" format=3 uid="uid://doi5x0ksv7yk"]
+
+[ext_resource type="Texture2D" uid="uid://bl3jm7ijuolcy" path="res://assets/UI/Shop/Items/Potion_Small.tres" id="1_lal57"]
+[ext_resource type="Script" uid="uid://bjmartpa153wh" path="res://Gamestate/Shop/shop_item_data.gd" id="1_opnj0"]
+[ext_resource type="PackedScene" uid="uid://8gtdljvpbhmy" path="res://UI/HUD/Inventory/item.tscn" id="2_l8i62"]
+
+[resource]
+script = ExtResource("1_opnj0")
+item_name = "Small Potion"
+icon = ExtResource("1_lal57")
+price = 3
+item_scene = ExtResource("2_l8i62")
+health_gain = 5
+metadata/_custom_type_script = "uid://bjmartpa153wh"

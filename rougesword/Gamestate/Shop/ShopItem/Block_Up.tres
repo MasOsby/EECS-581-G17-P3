@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ShopItemData" format=3 uid="uid://0mmiqgmchnni"]
+
+[ext_resource type="Texture2D" uid="uid://b8wtv33esauek" path="res://assets/UI/Shop/Items/Block_Up.tres" id="1_gjlii"]
+[ext_resource type="Script" uid="uid://bjmartpa153wh" path="res://Gamestate/Shop/shop_item_data.gd" id="1_lpfl2"]
+[ext_resource type="PackedScene" uid="uid://8gtdljvpbhmy" path="res://UI/HUD/Inventory/item.tscn" id="2_6c3pf"]
+
+[resource]
+script = ExtResource("1_lpfl2")
+item_name = "Block Up"
+icon = ExtResource("1_gjlii")
+price = 4
+item_scene = ExtResource("2_6c3pf")
+metadata/_custom_type_script = "uid://bjmartpa153wh"

@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dcao2u7wux2ru"]
+
+[ext_resource type="Texture2D" uid="uid://1qgek61bsjtn" path="res://assets/UI/Inventory/Inventory_Slot.tres" id="1_6xhgv"]
+[ext_resource type="Script" uid="uid://diclohar8ameg" path="res://UI/HUD/Inventory/inventory_slot.gd" id="1_dyno5"]
+
+[node name="InventorySlot" type="Button" unique_id=1841682149]
+script = ExtResource("1_dyno5")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1750096985]
+texture = ExtResource("1_6xhgv")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=2005999864]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Panel" type="Panel" parent="CenterContainer" unique_id=757149797]
+layout_mode = 2
+
+[node name="ItemStack" type="Label" parent="CenterContainer/Panel" unique_id=1635926045]
+layout_mode = 0
+offset_left = -19.0
+offset_top = -19.0
+offset_right = -3.0
+offset_bottom = 8.0
+theme_override_font_sizes/font_size = 8
+text = "99
+"

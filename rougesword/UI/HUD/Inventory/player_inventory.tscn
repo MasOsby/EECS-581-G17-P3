@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://r6limm6puout"]
+
+[ext_resource type="PackedScene" uid="uid://dcao2u7wux2ru" path="res://UI/HUD/Inventory/inventory_slot.tscn" id="1_e38b8"]
+[ext_resource type="Script" uid="uid://cptt3uhbvhbb6" path="res://UI/HUD/Inventory/player_inventory.gd" id="1_ysc7a"]
+
+[sub_resource type="PackedScene" id="PackedScene_v1r41"]
+
+[node name="PlayerInventory" type="VBoxContainer" unique_id=771277422 node_paths=PackedStringArray("tooltip")]
+offset_right = 74.0
+offset_bottom = 74.0
+theme_override_constants/separation = 25
+script = ExtResource("1_ysc7a")
+inventory_slot_scene = SubResource("PackedScene_v1r41")
+tooltip = NodePath("Tooltips")
+
+[node name="InventorySlot3" parent="." unique_id=1841682149 instance=ExtResource("1_e38b8")]
+layout_mode = 2
+
+[node name="InventorySlot2" parent="." unique_id=1598865853 instance=ExtResource("1_e38b8")]
+layout_mode = 2
+
+[node name="InventorySlot" parent="." unique_id=1161654010 instance=ExtResource("1_e38b8")]
+layout_mode = 2
+
+[node name="Tooltips" type="ColorRect" parent="." unique_id=2075512911]
+layout_mode = 2

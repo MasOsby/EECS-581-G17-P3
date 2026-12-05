@@ -5,7 +5,10 @@ extends Node
 
 signal state_changed(new_state)
 signal skill_points_changed(points: int)
-enum State { MAIN_MENU, MAP, COMBAT, VICTORY, DEATH, SKILLS }
+
+signal gold_changed(gold: int)
+
+enum State { MAIN_MENU, MAP, COMBAT, VICTORY, DEATH, SKILLS, SHOP}
 
 var state: State = State.MAIN_MENU
 var map: MapData
@@ -19,7 +22,11 @@ var map_intro_done: bool = false   # the map's scroll-down intro plays once per 
 var player_max_health: int = 20
 var player_health: int = 20
 
-var player_gold: int = 0
+var player_gold: int = 0:
+	set(value):
+		player_gold = max(value, 0)
+		gold_changed.emit(player_gold)
+		
 var player_skillpts: int = 1
 var player_xp: int = 0
 var player_max_xp: int = 10

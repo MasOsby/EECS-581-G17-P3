@@ -9,6 +9,8 @@ signal level_changed(new_level: int)
 signal skill_pts_changed(new_skill_pts: int)
 signal cooldowns_changed
 
+@export var inventory : Array 
+
 var gold: int = 0:
 	set(value):
 		gold = max(0, value)
@@ -29,16 +31,6 @@ var unlocked_skills: Array[SkillData] = []
 
 # skill_id -> turns left before the skill can be used again
 var _cooldowns: Dictionary = {}
-
-#Prototype for skill tracking (?)
-#Track available skills
-#var unlocked_skills: Dictionary = {}
-#
-#func unlock_skill(skill: SkillData) -> void:
-	#unlocked_skills[skill.skill_id] = skill
-#
-#func is_unlocked(skill_id: StringName) -> bool:
-	#return unlocked_skills.has(skill_id)
 	
 #XP Gain functions
 func gain_xp(amount: int) -> void:

@@ -8,7 +8,8 @@ const SCENES := {
 	GameState.State.COMBAT: "res://Gamestate/Combat/CombatScene.tscn",
 	GameState.State.VICTORY: "res://Gamestate/Victory/VictoryScreen.tscn",
 	GameState.State.DEATH: "res://Gamestate/Death/DeathScreen.tscn",
-	GameState.State.SKILLS: "res://UI/Skills/SkillTree.tscn"
+	GameState.State.SKILLS: "res://UI/Skills/SkillTree.tscn",
+	GameState.State.SHOP: "res://Gamestate/Shop/Shop.tscn"
 }
 
 func _ready() -> void:
