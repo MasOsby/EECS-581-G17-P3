@@ -22,7 +22,7 @@ var map_intro_done: bool = false   # the map's scroll-down intro plays once per 
 var player_max_health: int = 20
 var player_health: int = 20
 
-var player_gold: int = 0:
+var player_gold: int = 20:
 	set(value):
 		player_gold = max(value, 0)
 		gold_changed.emit(player_gold)

@@ -1,6 +1,8 @@
 extends Control
 class_name Shop
 
+@export var inventory: Inventory
+
 @export var sell_item: PackedScene
 @export var item_container: HFlowContainer
 @export var stock: Array[ShopItemData] = []
@@ -34,11 +36,19 @@ func _stock_shop() -> void:
 		item_container.add_child(sell_item_instance)
 		sell_item_instance.setup(entry)
 		sell_item_instance.item_hovered.connect(_on_sell_item_hovered)
-		# connect sell_item_instance.purchased here if needed
-
+		sell_item_instance.purchased.connect(_on_sell_item_purchased)
+		
 func _exit_tree() -> void:
 	if GameState.gold_changed.is_connected(_on_gold_changed):
 		GameState.gold_changed.disconnect(_on_gold_changed)
+
+#Purchase item and place into player inventory
+func _on_sell_item_purchased(bought_item: Item, amount: int) -> void:
+	if inventory:
+		print(bought_item.icon)
+		inventory.add_item(bought_item, amount)
+	elif bought_item:
+		bought_item.queue_free()
 
 # Update Player gold in the Shop UI
 func _on_gold_changed(new_gold: int) -> void:

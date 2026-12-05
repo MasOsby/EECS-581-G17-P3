@@ -31,8 +31,15 @@ func _on_slot_hovered(which: inventory_slot, is_hovering: bool):
 		
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	#Connect signal slot input and hovered for each inventory slot
-	pass
+	slots.clear()
+	for child in get_children():
+		if child is inventory_slot:
+			var slot := child as inventory_slot
+			slots.append(slot)
+			if not slot.slot_input.is_connected(_on_slot_input):
+				slot.slot_input.connect(_on_slot_input)
+			if not slot.slot_hovered.is_connected(_on_slot_hovered):
+				slot.slot_hovered.connect(_on_slot_hovered)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -44,20 +51,30 @@ func _process(delta):
 
 
 #Add item to inventory
-func add_item(item: Item, amount: int) -> void:
-	var _item: Item = item.instantiate() # Duplicate
-	_item.set_data(
-		item.item_name, item.icon, amount
-	)
-	item.queue_free() # Consume the item by inventory (by the end of frame)
-	for slot in slots:
-		if slot.item and slot.item.item_name == _item.item_name: # if item and is of same type
-			slot.item.amount += _item.amount
-			return
-	for slot in slots:
-		slot.item = _item
-		slot.update_slot()
+func add_item(bought_item: Item, amount: int) -> void:
+	if not bought_item:
 		return
+
+	var stack_amount := amount if amount > 0 else bought_item.amount
+
+	# 1. Stack onto an existing matching item slot
+	for slot in slots:
+		if slot.item and slot.item.item_name == bought_item.item_name:
+			slot.item.amount += stack_amount
+			slot.update_slot()
+			bought_item.queue_free()
+			return
+
+	# 2. Otherwise place into the first empty slot
+	bought_item.amount = stack_amount
+	for slot in slots:
+		if not slot.item:
+			slot.item = bought_item
+			slot.update_slot()
+			return
+
+	# Inventory is full: clean up the unplaced item node
+	bought_item.queue_free()
 
 #Remove item from inventory
 func remove_all(_name: String) -> void:

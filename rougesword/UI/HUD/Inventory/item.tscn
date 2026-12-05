@@ -6,16 +6,39 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_52mas"]
 size = Vector2(34, 33)
 
-[node name="Item" type="Area2D" unique_id=1513333323 node_paths=PackedStringArray("sprite")]
-modulate = Color(3.946722e-06, 0.81967616, 0.4452811, 1)
+[node name="Item" type="Control" unique_id=684739546 node_paths=PackedStringArray("label")]
+layout_mode = 3
+anchors_preset = 0
 script = ExtResource("1_o8mec")
 item_name = "Health Potion"
 icon = ExtResource("2_e2thw")
-sprite = NodePath("Sprite2D")
+label = NodePath("TextureRect2/TextureRect/Amount")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=387594009]
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=2001632484]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="TextureRect2" unique_id=1724590084]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Amount" type="Label" parent="TextureRect2/TextureRect" unique_id=186328139]
+z_index = 128
+layout_mode = 0
+offset_left = 2.0
+offset_top = 1.0
+offset_right = 22.0
+offset_bottom = 24.0
+theme_override_font_sizes/font_size = 12
+text = "99"
+
+[node name="Sprite2D" type="Sprite2D" parent="TextureRect2" unique_id=387594009]
 texture = ExtResource("2_e2thw")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1573611513]
+[node name="Area2D" type="Area2D" parent="TextureRect2/Sprite2D" unique_id=886503268]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TextureRect2/Sprite2D/Area2D" unique_id=1573611513]
 position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_52mas")

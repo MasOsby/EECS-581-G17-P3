@@ -22,7 +22,7 @@ func _on_input(event):
 				slot_input.emit(self, InventorySlotAction.SELECT)
 
 #Handling when mouse hovers over inventory slot
-func _on_ouse_enter():
+func _on_mouse_enter():
 	slot_hovered.emit(self, true)
 	
 func _on_mouse_exit():
@@ -81,7 +81,21 @@ func has_same_item(_item: Item):
 
 func update_slot():
 	if item:
+		if item.amount <= 0:
+			remove_item()
+			return
 		if not self.get_children().has(item):
 			add_child(item)
+			
+		#Update Stack count
+		if has_node("ItemStack"):
+			var count_label := get_node("ItemStack") as Label
+			count_label.text = str(item.amount) if item.amount > 1 else ""
+			count_label.visible = item.amount > 1
+	else:
+		if has_node("AmountLabel"):
+			var count_label := get_node("ItemStack") as Label
+			count_label.text = ""
+			count_label.visible = false
 				
 			
