@@ -1,8 +1,8 @@
 class_name MapData
 extends Resource
 
-const MIN_TIERS := 8
-const MAX_TIERS := 10
+const MIN_TIERS := 9
+const MAX_TIERS := 11
 const MIN_LANES := 3
 const MAX_LANES := 4
 const STRAIGHT_CHANCE := 0.7
@@ -24,10 +24,20 @@ const TYPE_WEIGHTS := {"fight": 60, "shop": 25, "rest": 15}
 #const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_brute_one_archer.tres"
 #const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/two_brute.tres"
 #const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_bat_two_archer.tres"
-const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_brute_one_archer_one_bat.tres"
+#const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_brute_one_archer_one_bat.tres"
 #const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_brute_two_archer.tres"
 #const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/three_brute.tres"
-#const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_bat.tres"
+const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_bat.tres"
+#const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_knight.tres"
+#const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_knight_one_bat.tres"
+#const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_knight_one_archer.tres"
+#const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_knight_two_bat.tres"
+#const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_knight_one_brute.tres"
+#const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_knight_one_archer_one_bat.tres"
+#const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_knight_one_brute_one_bat.tres"
+#const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_knight_two_archer.tres"
+#const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_knight_one_brute_one_archer.tres"
+#const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_knight_two_brute.tres"
 
 
 ## Encounters now use an attached difficulty value present in the encounter's .tres file
@@ -45,7 +55,20 @@ const ENCOUNTER_PATHS := [
 	"res://Combatant/Enemy/encounters/two_brute.tres",
 	"res://Combatant/Enemy/encounters/one_bat_two_archer.tres",
 	"res://Combatant/Enemy/encounters/one_brute_one_archer_one_bat.tres",
-	"res://Combatant/Enemy/encounters/one_brute_two_archer.tres",
+	"res://Combatant/Enemy/encounters/one_brute_two_archer.tres"
+]
+
+const KNIGHT_ENCOUNTER_PATHS := [
+	"res://Combatant/Enemy/encounters/one_knight.tres",
+	"res://Combatant/Enemy/encounters/one_knight_one_archer.tres",
+	"res://Combatant/Enemy/encounters/one_knight_one_brute.tres",
+	"res://Combatant/Enemy/encounters/one_knight_one_bat.tres",
+	"res://Combatant/Enemy/encounters/one_knight_two_bat.tres",
+	#"res://Combatant/Enemy/encounters/one_knight_one_archer_one_bat.tres",
+	#"res://Combatant/Enemy/encounters/one_knight_one_brute_one_bat.tres",
+	#"res://Combatant/Enemy/encounters/one_knight_two_archer.tres",
+	#"res://Combatant/Enemy/encounters/one_knight_one_brute_one_archer.tres",
+	#"res://Combatant/Enemy/encounters/one_knight_two_brute.tres",
 ]
 
 ##Encounters are selected by tier vs difficulty within a range
@@ -294,7 +317,11 @@ func _assign_types() -> void:
 		nodes[id].type = "fight"           # guaranteed easy opening tier
 	for id in tiers[tier_count - 2]:
 		nodes[id].type = "rest"            # guaranteed rest before the boss
-	for t in range(2, tier_count - 2):
+	for id in tiers[tier_count - 3]:
+		nodes[id].type = "shop"            # guaranteed shop before the rest
+	for id in tiers[tier_count - 4]:
+		nodes[id].type = "fight"           # guaranteed knight fight before the shop
+	for t in range(2, tier_count - 4):     
 		for id in tiers[t]:
 			nodes[id].type = _roll_type(not _has_shop_before(id))
 	_ensure_shop()
@@ -334,9 +361,10 @@ func _ensure_shop() -> void:
 func _assign_encounters() -> void:
 	for n in nodes:
 		if n.type == "fight":
-			# Always make first fight 1 bat
 			if n.tier == 1:
 				n.encounter_path = FIRST_ENCOUNTER
+			elif n.tier == tier_count - 4:
+				n.encounter_path = KNIGHT_ENCOUNTER_PATHS[_rng.randi_range(0, KNIGHT_ENCOUNTER_PATHS.size() - 1)]
 			else:
 				n.encounter_path = _roll_encounter(n.tier)
 

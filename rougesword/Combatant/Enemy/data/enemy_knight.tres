@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://denemyknight0001"]
+
+[ext_resource type="Script" uid="uid://bqtlondcgoc38" path="res://Combatant/Enemy/data/enemy_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+enemy_name = "Knight"
+health = 10
+base_damage = 4
+speed = 1
+tint = Color(1, 1, 1, 1)
+scene_path = "res://Combatant/Enemy/Knight.tscn"
+sprite_scale = Vector2(0.45, 0.45)
+flip_h = false
+gold_reward = 16
+xp_reward = 24
+hover_height = -10.0
