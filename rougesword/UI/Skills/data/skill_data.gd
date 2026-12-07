@@ -11,6 +11,7 @@ extends Resource
 @export var point_cost: int = 1          # skill points spent to unlock it in the tree
 
 @export_group("Combat")
+@export_range(1, 20) var energy_cost: int = 1
 @export var cooldown: int = 2            # turns you must wait after using it (0 = none)
 @export var damage_multiplier: float = 1.0   # of the swordsman's base damage, per hit
 @export var hits: int = 1                # how many times it hits each target
