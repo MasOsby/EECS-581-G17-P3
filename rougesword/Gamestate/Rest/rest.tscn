@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Gamestate/Rest/rest.gd" id="1_rest"]
+
+[node name="Rest" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_rest")

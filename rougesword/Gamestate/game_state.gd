@@ -5,9 +5,9 @@ extends Node
 
 signal state_changed(new_state)
 signal skill_points_changed(points: int)
-enum State { MAIN_MENU, MAP, COMBAT, VICTORY, DEATH, SKILLS }
+enum State { MAIN_MENU, MAP, COMBAT, VICTORY, DEATH, SKILLS, REST}
 
-var state: State = State.MAIN_MENU
+var state: State = State.MAIN_MENU	
 var map: MapData
 var run_seed: int = 0
 var current_node: int = 0          # id of the node the swordsman is standing on

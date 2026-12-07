@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://2oy3vghrxeyq"]
+
+[ext_resource type="Texture2D" path="res://assets/Enemies/Knight/wipknight00.png" id="atk0"]
+[ext_resource type="Texture2D" path="res://assets/Enemies/Knight/wipknight01.png" id="atk1"]
+[ext_resource type="Texture2D" path="res://assets/Enemies/Knight/wipknight02.png" id="atk2"]
+[ext_resource type="Texture2D" path="res://assets/Enemies/Knight/wipknight03.png" id="atk3"]
+[ext_resource type="Texture2D" path="res://assets/Enemies/Knight/wipknight04.png" id="atk4"]
+[ext_resource type="Texture2D" path="res://assets/Enemies/Knight/wipknight05.png" id="atk5"]
+[ext_resource type="Texture2D" path="res://assets/Enemies/Knight/wipknight06.png" id="atk6"]
+[ext_resource type="Texture2D" path="res://assets/Enemies/Knight/knight-idle0.png" id="idle0"]
+[ext_resource type="Texture2D" path="res://assets/Enemies/Knight/knight-idle1.png" id="idle1"]
+[ext_resource type="Texture2D" path="res://assets/Enemies/Knight/knight-idle2.png" id="idle2"]
+[ext_resource type="Texture2D" path="res://assets/Enemies/Knight/knight-idle3.png" id="idle3"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_knight"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("atk0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("atk1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("atk2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("atk3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("atk4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("atk5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("atk6")
+}],
+"loop": false,
+"name": &"Attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("idle0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle3")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 6.0
+}]
+
+[node name="Knight" type="Node2D"]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="."]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D"]
+position = Vector2(0, 0)
+scale = Vector2(1, 1)
+sprite_frames = SubResource("SpriteFrames_knight")
+animation = &"Idle"

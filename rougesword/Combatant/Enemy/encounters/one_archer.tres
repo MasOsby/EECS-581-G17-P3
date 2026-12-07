@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EncounterData" format=3 uid="uid://cencarchersolo0"]
+[gd_resource type="Resource" script_class="EncounterData" format=3 uid="uid://c7s85kskl2xqn"]
 
 [ext_resource type="Script" uid="uid://bencountern0data" path="res://Combatant/Enemy/encounters/encounter_data.gd" id="1_script"]
 [ext_resource type="Resource" uid="uid://denemyarcher0001" path="res://Combatant/Enemy/data/enemy_archer.tres" id="2_archer"]
