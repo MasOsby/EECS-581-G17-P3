@@ -9,7 +9,7 @@ signal level_changed(new_level: int)
 signal skill_pts_changed(new_skill_pts: int)
 signal cooldowns_changed
 
-@export var inventory : Array 
+var inventory : Inventory
 
 var gold: int = 0:
 	set(value):

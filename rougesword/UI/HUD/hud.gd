@@ -4,6 +4,7 @@ extends CanvasLayer
 @onready var gold: Label = $Gold
 @onready var level: Label = $Level
 @onready var skillpts: Label = $Skillpts
+@onready var inventory: Inventory = $PlayerInventory
 
 #Attach signals to player stats changing
 func bind_player(player: Player) -> void:

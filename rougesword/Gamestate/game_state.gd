@@ -33,6 +33,8 @@ var player_max_xp: int = 10
 var player_level: int = 1
 var player_skills: Array[SkillData] = []
 
+var player_inventory: Array[Dictionary] = []
+
 ## Starts a run. Pass a seed to replay a map; otherwise a random one is chosen.
 func start_run(seed_value: int = -1) -> void:
 	if seed_value < 0:

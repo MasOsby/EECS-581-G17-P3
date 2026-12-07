@@ -14,19 +14,15 @@ signal slot_hovered(which: inventory_slot, is_hovering: bool)
 
 func _ready():
 	add_to_group("inventory_slots")
+	mouse_filter = Control.MOUSE_FILTER_STOP   # make sure the slot receives clicks
+	mouse_entered.connect(func(): slot_hovered.emit(self, true))
+	mouse_exited.connect(func(): slot_hovered.emit(self, false))
 	
-#Handling for when inventory slot is pressed
-func _on_input(event):
+func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed:
+		print("slot clicked: ", event.button_index, " item = ", item)   # TEMP
 		if event.button_index == MOUSE_BUTTON_LEFT:
-				slot_input.emit(self, InventorySlotAction.SELECT)
-
-#Handling when mouse hovers over inventory slot
-func _on_mouse_enter():
-	slot_hovered.emit(self, true)
-	
-func _on_mouse_exit():
-	slot_hovered.emit(self, false)
+			slot_input.emit(self, InventorySlotAction.SELECT)
 	
 #Removes item from slot and returns it
 func select_item() -> Item:
@@ -70,8 +66,10 @@ func is_empty():
 
 # Removes item from slot
 func remove_item():
+	if item == null:
+		return
 	self.remove_child(item)
-	item.free()
+	item.queue_free()
 	item = null
 	update_slot()
 

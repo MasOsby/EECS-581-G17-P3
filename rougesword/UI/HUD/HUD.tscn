@@ -39,7 +39,6 @@ offset_right = 624.0
 offset_bottom = 72.0
 
 [node name="PlayerInventory" parent="." unique_id=771277422 instance=ExtResource("4_7v3yo")]
-offset_left = 23.0
-offset_top = 64.0
-offset_right = 37.0
-offset_bottom = 138.0
+offset_left = 7.0
+offset_top = 52.0
+offset_bottom = 166.0
