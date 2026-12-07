@@ -29,6 +29,8 @@ var _player_xp_label: Label
 var _turn_label: Label
 var _menu: PanelContainer
 var _attack_button: Button
+var _end_turn_button: Button
+var _energy_label: Label
 var _skill_buttons: Dictionary = {}   # skill_id -> Button
 var hud: CanvasLayer
 var _hint: Label
@@ -50,7 +52,8 @@ func _ready() -> void:
 	_player.health_changed.connect(_on_player_health_changed)
 	_player.xp_changed.connect(_on_player_xp_changed)
 	_player.cooldowns_changed.connect(_refresh_skill_buttons)
-
+	_manager.energy_changed.connect(_on_energy_changed)
+	
 	hud = HUD.instantiate()
 	add_child(hud)
 	hud.bind_player(_player)
@@ -73,6 +76,7 @@ func _ready() -> void:
 		_update_bar(_slots[i]["bar"], _slots[i]["hp_label"], enemy.health, enemy.max_health, "HP")
 	_select_first_living()
 	_update_turn_label()
+	_on_energy_changed(_manager.energy, _manager.max_energy)
 
 func _build_scene(encounter: EncounterData) -> void:
 	var bg := Sprite2D.new()
@@ -134,6 +138,14 @@ func _build_scene(encounter: EncounterData) -> void:
 	_floor_label.text = "Floor %d" % GameState.map.nodes[GameState.current_node].tier
 	add_child(_floor_label)
 
+	_energy_label = Label.new()
+	_energy_label.add_theme_font_size_override("font_size", 16)
+	_energy_label.position = Vector2(18, 54)
+	_energy_label.add_theme_color_override("font_color", Color(0.55, 0.85, 1.0))
+	_energy_label.add_theme_color_override("font_outline_color", Color.BLACK)
+	_energy_label.add_theme_constant_override("outline_size", 5)
+	add_child(_energy_label)
+
 	_build_action_menu()
 
 	_fade = ColorRect.new()
@@ -153,17 +165,20 @@ func _build_action_menu() -> void:
 	grid.add_theme_constant_override("v_separation", 4)
 	_menu.add_child(grid)
 
-	_attack_button = _make_action_button("Basic attack")
+	_attack_button = _make_action_button("Basic attack (1)")
 	_attack_button.pressed.connect(_on_attack_pressed)
 	grid.add_child(_attack_button)
 
 	for skill in _player.unlocked_skills:
 		var button := _make_action_button(skill.display_name)
 		button.icon = skill.icon
-		button.tooltip_text = "%s\nCooldown: %d turn(s)" % [skill.description, skill.cooldown]
+		button.tooltip_text = "%s\nEnergy: %d   Cooldown: %d turn(s)" % [skill.description, skill.energy_cost, skill.cooldown]
 		button.pressed.connect(_on_skill_pressed.bind(skill))
 		grid.add_child(button)
 		_skill_buttons[skill.skill_id] = button
+	_end_turn_button = _make_action_button("End turn")
+	_end_turn_button.pressed.connect(_on_end_turn_pressed)
+	grid.add_child(_end_turn_button)
 	add_child(_menu)
 	_refresh_skill_buttons()
 
@@ -175,13 +190,22 @@ func _make_action_button(text: String) -> Button:
 	return button
 
 func _refresh_skill_buttons() -> void:
+	var energy := _manager.energy
+	_attack_button.disabled = energy < CombatManager.ATTACK_COST
 	for skill in _player.unlocked_skills:
 		var button: Button = _skill_buttons.get(skill.skill_id)
 		if button == null:
 			continue
 		var left: int = _player.cooldown_remaining(skill)
-		button.disabled = left > 0
-		button.text = skill.display_name if left == 0 else "%s  (CD %d)" % [skill.display_name, left]
+		button.disabled = left > 0 or energy < skill.energy_cost
+		if left == 0:
+			button.text = "%s (%d)" % [skill.display_name, skill.energy_cost]
+		else:
+			button.text = "%s (CD %d)" % [skill.display_name, left]
+
+func _on_energy_changed(current: int, maximum: int) -> void:
+	_energy_label.text = "Energy %d / %d" % [current, maximum]
+	_refresh_skill_buttons()
 
 func _enemy_positions(count: int) -> Array[float]:
 	var xs: Array[float] = []
@@ -436,12 +460,21 @@ func _on_attack_pressed() -> void:
 func _on_skill_pressed(skill: SkillData) -> void:
 	if _manager.turn != CombatManager.Turn.PLAYER_TURN or not _player.is_skill_ready(skill):
 		return
+	if not _manager.can_afford(skill.energy_cost):
+		return
 	var target: Enemy = null
 	if not skill.hits_all_enemies:
 		target = _selected_target()
 		if target == null:
 			return
 	await _take_player_action(skill.animation, func(): _manager.player_use_skill(skill, target))
+	
+func _on_end_turn_pressed() -> void:
+	if _manager.turn != CombatManager.Turn.PLAYER_TURN or not _menu.visible:
+		return
+	_menu.visible = false
+	_manager.end_player_turn()
+	await _run_enemy_phase()
 
 ## The enemy currently selected for targeting, or null if it can't be attacked.
 func _selected_target() -> Enemy:
@@ -460,10 +493,16 @@ func _take_player_action(animation: StringName, action: Callable) -> void:
 	await _play_attack(_player_sprite, animation)
 	action.call()
 	if _manager.turn == CombatManager.Turn.PLAYER_TURN:
-		_menu.visible = true   # the action was refused; nothing was spent
+		_menu.visible = true   # energy left (or the action was refused): still the swordsman's turn
+		_refresh_skill_buttons()
 		return
+	await _run_enemy_phase()
+
+## Every living enemy acts, then the round ends and the swordsman's energy refills.
+## Does nothing if combat ended (the player died to a status, or won).
+func _run_enemy_phase() -> void:
 	if _manager.turn != CombatManager.Turn.ENEMY_TURN:
-		return  # combat finished
+		return
 	await get_tree().create_timer(0.35).timeout
 	for slot in _slots:
 		var enemy: Enemy = slot["enemy"]

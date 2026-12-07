@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="SkillData" format=3]
+[gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://b1jiowy3jm5rb"]
 
-[ext_resource type="Script" path="res://UI/Skills/data/skill_data.gd" id="1_skill"]
-[ext_resource type="Texture2D" path="res://UI/Skills/Special/FlameStrike.tres" id="2_icon"]
+[ext_resource type="Script" uid="uid://b26bi228b0phu" path="res://UI/Skills/data/skill_data.gd" id="1_skill"]
+[ext_resource type="Texture2D" uid="uid://6316to4lrq2p" path="res://UI/Skills/Special/FlameStrike.tres" id="2_icon"]
 
 [resource]
 script = ExtResource("1_skill")
@@ -9,12 +9,7 @@ skill_id = &"flame_strike"
 display_name = "Flame Strike"
 description = "A normal hit that sets the target on fire (3 fire). Fire burns for its stack count at the end of each turn and halves healing."
 icon = ExtResource("2_icon")
-point_cost = 1
+energy_cost = 2
 cooldown = 3
-damage_multiplier = 1.0
-hits = 1
-hits_all_enemies = false
-execute_threshold = 0.0
-animation = &"Attack"
 status_id = &"fire"
 status_stacks = 3
