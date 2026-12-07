@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://carcherscene0001"]
+[gd_scene format=3 uid="uid://dlb80udmd3ciq"]
 
 [ext_resource type="Texture2D" path="res://assets/Enemies/Archer/archer-attack-A1.png" id="atk1"]
 [ext_resource type="Texture2D" path="res://assets/Enemies/Archer/archer-attack-A2.png" id="atk2"]

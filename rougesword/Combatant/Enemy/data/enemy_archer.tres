@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://denemyarcher0001"]
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://d4fhvaa1cs31u"]
 
 [ext_resource type="Script" uid="uid://bqtlondcgoc38" path="res://Combatant/Enemy/data/enemy_data.gd" id="1_data"]
 
