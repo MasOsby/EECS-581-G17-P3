@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="EncounterData" format=3 uid="uid://c735cjvmtfd2o"]
+
+[ext_resource type="Script" uid="uid://bencountern0data" path="res://Combatant/Enemy/encounters/encounter_data.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://denemyknight0001" path="res://Combatant/Enemy/data/enemy_knight.tres" id="2_knight"]
+
+[resource]
+script = ExtResource("1_script")
+encounter_name = "One Knight"
+difficulty = 4.5
+enemies = Array[EnemyData]([ExtResource("2_knight")])

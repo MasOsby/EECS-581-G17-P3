@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EncounterData" format=3 uid="uid://mjo7fqbyumf5"]
+
+[ext_resource type="Script" uid="uid://bencountern0data" path="res://Combatant/Enemy/encounters/encounter_data.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://denemyknight0001" path="res://Combatant/Enemy/data/enemy_knight.tres" id="2_knight"]
+[ext_resource type="Resource" uid="uid://denemyarcher0001" path="res://Combatant/Enemy/data/enemy_archer.tres" id="3_archer"]
+
+[resource]
+script = ExtResource("1_script")
+encounter_name = "One Knight Two Archer"
+difficulty = 8.1
+enemies = Array[EnemyData]([ExtResource("2_knight"), ExtResource("3_archer"), ExtResource("3_archer")])

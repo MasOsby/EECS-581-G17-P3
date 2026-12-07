@@ -240,11 +240,13 @@ func _arrive(id: int) -> void:
 	match _map.nodes[id].type:
 		"fight":
 			GameState.change_state(GameState.State.COMBAT)
+		"rest":
+			GameState.change_state(GameState.State.REST)
 		"boss":
 			GameState.run_complete = true
 			GameState.change_state(GameState.State.VICTORY)
 		_:
-			# Shops and rests aren't built yet (Sprint 3): show a note and move on.
+			# Shops aren't built yet (Sprint 3): show a note and move on.
 			_refresh()
 			_toast.text = "%s - coming in Sprint 3" % TYPE_LABELS[_map.nodes[id].type]
 			var back := create_tween()
