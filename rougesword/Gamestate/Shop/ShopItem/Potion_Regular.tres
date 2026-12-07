@@ -6,6 +6,7 @@
 
 [resource]
 script = ExtResource("1_rhkr7")
+item_name = "Regular Potion"
 icon = ExtResource("1_303kj")
 price = 6
 item_scene = ExtResource("2_8si6c")

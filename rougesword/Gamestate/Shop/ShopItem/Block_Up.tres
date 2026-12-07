@@ -10,4 +10,6 @@ item_name = "Block Up"
 icon = ExtResource("1_gjlii")
 price = 4
 item_scene = ExtResource("2_6c3pf")
+block_gain = 5
+description = "Gain 5 block."
 metadata/_custom_type_script = "uid://bjmartpa153wh"

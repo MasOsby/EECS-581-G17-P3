@@ -6,12 +6,13 @@
 [sub_resource type="PackedScene" id="PackedScene_v1r41"]
 
 [node name="PlayerInventory" type="VBoxContainer" unique_id=771277422 node_paths=PackedStringArray("tooltip")]
-offset_right = 74.0
-offset_bottom = 74.0
-theme_override_constants/separation = 25
+offset_left = 3.0
+offset_right = 39.0
+offset_bottom = 131.0
+theme_override_constants/separation = 6
 script = ExtResource("1_ysc7a")
 inventory_slot_scene = SubResource("PackedScene_v1r41")
-tooltip = NodePath("Tooltips")
+tooltip = NodePath("ToolTip")
 
 [node name="InventorySlot3" parent="." unique_id=1841682149 instance=ExtResource("1_e38b8")]
 layout_mode = 2
@@ -22,5 +23,10 @@ layout_mode = 2
 [node name="InventorySlot" parent="." unique_id=1161654010 instance=ExtResource("1_e38b8")]
 layout_mode = 2
 
-[node name="Tooltips" type="ColorRect" parent="." unique_id=2075512911]
+[node name="ToolTip" type="ColorRect" parent="." unique_id=2075512911]
 layout_mode = 2
+
+[node name="Label" type="Label" parent="ToolTip" unique_id=1446608155]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0

@@ -13,7 +13,7 @@
 [ext_resource type="Resource" uid="uid://b67gloe17b3ak" path="res://Gamestate/Shop/ShopItem/Energy_Up_Large.tres" id="9_epnur"]
 [ext_resource type="PackedScene" uid="uid://r6limm6puout" path="res://UI/HUD/Inventory/player_inventory.tscn" id="12_h5ws4"]
 
-[node name="Shop" type="Control" unique_id=225521257 node_paths=PackedStringArray("inventory", "item_container")]
+[node name="Shop" type="Control" unique_id=225521257 node_paths=PackedStringArray("inventory", "item_container", "exit_button")]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_gdsx4")
@@ -21,6 +21,7 @@ inventory = NodePath("PlayerInventory")
 sell_item = ExtResource("2_8pnps")
 item_container = NodePath("HFlowContainer")
 stock = Array[ExtResource("3_ilcgw")]([ExtResource("4_dsbn3"), ExtResource("5_pwd54"), ExtResource("6_2ly8g"), ExtResource("7_2ly8g"), ExtResource("8_h5ws4"), ExtResource("9_epnur")])
+exit_button = NodePath("Button")
 
 [node name="Background" type="TextureRect" parent="." unique_id=1225947861]
 layout_mode = 0
@@ -69,8 +70,8 @@ theme_override_font_sizes/font_size = 20
 layout_mode = 0
 offset_left = 437.0
 offset_top = 76.0
-offset_right = 615.0
-offset_bottom = 411.0
+offset_right = 598.0
+offset_bottom = 147.0
 
 [node name="Label" type="Label" parent="DescriptionPanel" unique_id=1265598987]
 clip_contents = true
@@ -80,7 +81,15 @@ max_lines_visible = 10
 
 [node name="PlayerInventory" parent="." unique_id=771277422 instance=ExtResource("12_h5ws4")]
 layout_mode = 0
-offset_left = 35.0
-offset_top = 366.0
-offset_right = 125.0
-offset_bottom = 465.0
+offset_left = 69.0
+offset_top = 347.0
+offset_right = 69.0
+offset_bottom = 458.0
+
+[node name="Button" type="Button" parent="." unique_id=178822342]
+layout_mode = 0
+offset_left = 489.0
+offset_top = 349.0
+offset_right = 596.0
+offset_bottom = 392.0
+text = "Go Onward"

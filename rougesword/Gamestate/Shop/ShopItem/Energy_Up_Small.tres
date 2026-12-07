@@ -12,4 +12,5 @@ price = 4
 item_scene = ExtResource("2_v41fm")
 potion_type = 2
 energy_gain = 1
+description = "Gain 1 Energy."
 metadata/_custom_type_script = "uid://bjmartpa153wh"

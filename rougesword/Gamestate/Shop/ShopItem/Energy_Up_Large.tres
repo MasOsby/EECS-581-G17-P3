@@ -10,4 +10,5 @@ item_name = "Big Energy Up"
 icon = ExtResource("1_3n4qq")
 item_scene = ExtResource("2_60urd")
 energy_gain = 3
+description = "Gain 3 energy."
 metadata/_custom_type_script = "uid://bjmartpa153wh"
