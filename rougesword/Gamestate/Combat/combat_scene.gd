@@ -26,9 +26,11 @@ var _player_hp_label: Label
 var _player_status_row: HBoxContainer
 var _player_xp: TextureProgressBar
 var _player_xp_label: Label
+var _energy_segments: Array[TextureRect] = []
 var _turn_label: Label
 var _menu: PanelContainer
 var _attack_button: Button
+var _end_turn_button: Button
 var _skill_buttons: Dictionary = {}   # skill_id -> Button
 var hud: CanvasLayer
 var _hint: Label
@@ -49,7 +51,7 @@ func _ready() -> void:
 	_manager.combat_finished.connect(_on_combat_finished)
 	_player.health_changed.connect(_on_player_health_changed)
 	_player.xp_changed.connect(_on_player_xp_changed)
-	_player.cooldowns_changed.connect(_refresh_skill_buttons)
+	_player.cooldowns_changed.connect(_refresh_action_buttons)
 
 	hud = HUD.instantiate()
 	add_child(hud)
@@ -59,6 +61,8 @@ func _ready() -> void:
 		wave[i].health_changed.connect(_on_enemy_health_changed.bind(i))
 
 	_build_scene(encounter)
+	_manager.energy_changed.connect(_on_energy_changed)
+	_on_energy_changed(_manager.energy, _manager.max_energy)
 	_player.statuses_changed.connect(_refresh_statuses.bind(_player_status_row, _player))
 	for slot in _slots:
 		slot["enemy"].statuses_changed.connect(_refresh_statuses.bind(slot["status_row"], slot["enemy"]))
@@ -92,12 +96,12 @@ func _build_scene(encounter: EncounterData) -> void:
 	var bar_x := PLAYER_X - BAR_WIDTH / 2.0
 	_player_bar = _make_bar(Vector2(bar_x, GROUND_Y + 8))
 	_player_hp_label = _make_bar_label(Vector2(bar_x, GROUND_Y + 16))
-	# Swordsman xp bar (vertical on the left edge of the screen)
 	_player_xp = _make_bar(Vector2(20, 310), BAR_TEXTURE, XP_BAR_PROGRESS, 1.5)
 	_player_xp.fill_mode = TextureProgressBar.FILL_LEFT_TO_RIGHT
 	_player_xp.texture_progress_offset = Vector2(7, 1.5)
 	_player_xp.rotation_degrees = -90
 	_player_xp_label = _make_bar_label(Vector2(20, 320))
+	_build_energy_meter(_manager.max_energy)
 	var name_p := Label.new()
 	name_p.text = _player.combatant_name
 	name_p.position = Vector2(bar_x, player_body.position.y - 22)
@@ -142,46 +146,89 @@ func _build_scene(encounter: EncounterData) -> void:
 	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_fade)
 
-## Basic attack plus one button per unlocked skill. Skills on cooldown are
-## disabled and show the turns remaining.
+## Show action costs and cooldowns alongside the remaining energy.
 func _build_action_menu() -> void:
 	_menu = PanelContainer.new()
-	_menu.position = Vector2(20, 374)
+	_menu.position = Vector2(20, 368)
 	var grid := GridContainer.new()
 	grid.columns = 3
 	grid.add_theme_constant_override("h_separation", 4)
 	grid.add_theme_constant_override("v_separation", 4)
 	_menu.add_child(grid)
 
-	_attack_button = _make_action_button("Basic attack")
+	_attack_button = _make_action_button("Basic attack (%d)" % CombatManager.ATTACK_COST)
 	_attack_button.pressed.connect(_on_attack_pressed)
 	grid.add_child(_attack_button)
 
 	for skill in _player.unlocked_skills:
 		var button := _make_action_button(skill.display_name)
 		button.icon = skill.icon
-		button.tooltip_text = "%s\nCooldown: %d turn(s)" % [skill.description, skill.cooldown]
+		button.tooltip_text = "%s\nEnergy: %d\nCooldown: %d turn(s)" % [skill.description, skill.energy_cost, skill.cooldown]
 		button.pressed.connect(_on_skill_pressed.bind(skill))
 		grid.add_child(button)
 		_skill_buttons[skill.skill_id] = button
 	add_child(_menu)
-	_refresh_skill_buttons()
+
+	_end_turn_button = Button.new()
+	_end_turn_button.text = "End turn"
+	_end_turn_button.position = Vector2(412, 10)
+	_end_turn_button.custom_minimum_size = Vector2(105, 32)
+	_end_turn_button.pressed.connect(_on_end_turn_pressed)
+	add_child(_end_turn_button)
 
 func _make_action_button(text: String) -> Button:
 	var button := Button.new()
 	button.text = text
-	button.custom_minimum_size = Vector2(190, 34)
+	button.custom_minimum_size = Vector2(190, 32)
 	button.add_theme_constant_override("icon_max_width", 22)
 	return button
 
-func _refresh_skill_buttons() -> void:
+func _build_energy_meter(maximum: int) -> void:
+	var frame := TextureRect.new()
+	frame.texture = BAR_TEXTURE
+	frame.position = Vector2(20, 144)
+	frame.scale = Vector2(1.1, 1.5)
+	frame.rotation_degrees = -90
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(frame)
+
+	var fill_region: Rect2 = XP_BAR_PROGRESS.region
+	var segment_width := fill_region.size.x / maximum
+	for i in maximum:
+		var slice := AtlasTexture.new()
+		slice.atlas = XP_BAR_PROGRESS.atlas
+		slice.region = Rect2(
+			fill_region.position + Vector2(i * segment_width, 0),
+			Vector2(segment_width - 1.0, fill_region.size.y)
+		)
+		var segment := TextureRect.new()
+		segment.texture = slice
+		segment.position = Vector2(7 + i * segment_width, 1.5)
+		segment.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		frame.add_child(segment)
+		_energy_segments.append(segment)
+
+	var label := _make_bar_label(Vector2(20, 147))
+	label.add_theme_font_size_override("font_size", 10)
+	label.text = "Energy"
+
+func _on_energy_changed(current: int, _maximum: int) -> void:
+	for i in _energy_segments.size():
+		_energy_segments[i].modulate.a = 1.0 if i < current else 0.2
+	_refresh_action_buttons()
+
+func _refresh_action_buttons() -> void:
+	_attack_button.disabled = not _manager.can_use_move(CombatManager.ATTACK_COST)
 	for skill in _player.unlocked_skills:
 		var button: Button = _skill_buttons.get(skill.skill_id)
 		if button == null:
 			continue
 		var left: int = _player.cooldown_remaining(skill)
-		button.disabled = left > 0
-		button.text = skill.display_name if left == 0 else "%s  (CD %d)" % [skill.display_name, left]
+		button.disabled = left > 0 or not _manager.can_use_move(skill.energy_cost)
+		if left > 0:
+			button.text = "%s  (CD %d)" % [skill.display_name, left]
+		else:
+			button.text = "%s (%d)" % [skill.display_name, skill.energy_cost]
 
 func _enemy_positions(count: int) -> Array[float]:
 	var xs: Array[float] = []
@@ -348,6 +395,8 @@ func _update_bar(bar: TextureProgressBar, label: Label, current: int, maximum: i
 
 func _update_turn_label() -> void:
 	var who := "Swordsman's turn" if _manager.turn == CombatManager.Turn.PLAYER_TURN else "Enemy's turn"
+	if _manager.turn == CombatManager.Turn.FINISHED:
+		who = "Combat finished"
 	_turn_label.text = "Turn %d - %s" % [_manager.turn_indicator, who]
 
 func _on_player_health_changed(current: int, maximum: int) -> void:
@@ -412,7 +461,7 @@ func _refresh_selection() -> void:
 
 func _on_turn_changed(_turn: CombatManager.Turn) -> void:
 	_update_turn_label()
-	_refresh_skill_buttons()
+	_refresh_action_buttons()
 
 func _play_attack(sprite: AnimatedSprite2D, animation: StringName = &"Attack") -> void:
 	if sprite.sprite_frames != null and not sprite.sprite_frames.has_animation(animation):
@@ -428,13 +477,15 @@ func _play_attack(sprite: AnimatedSprite2D, animation: StringName = &"Attack") -
 		sprite.play("Idle")
 
 func _on_attack_pressed() -> void:
+	if not _manager.can_use_move(CombatManager.ATTACK_COST):
+		return
 	var target := _selected_target()
 	if target == null:
 		return
 	await _take_player_action(&"Attack", func(): _manager.player_attack(target))
 
 func _on_skill_pressed(skill: SkillData) -> void:
-	if _manager.turn != CombatManager.Turn.PLAYER_TURN or not _player.is_skill_ready(skill):
+	if not _manager.can_use_move(skill.energy_cost) or not _player.is_skill_ready(skill):
 		return
 	var target: Enemy = null
 	if not skill.hits_all_enemies:
@@ -453,17 +504,26 @@ func _selected_target() -> Enemy:
 		return null
 	return target
 
-## Plays the swordsman's animation, runs `action` (a CombatManager call), then
-## lets every living enemy act and hands the turn back.
+func _set_action_menu_visible(available: bool) -> void:
+	_menu.visible = available
+	_end_turn_button.visible = available
+
 func _take_player_action(animation: StringName, action: Callable) -> void:
-	_menu.visible = false
+	if not _menu.visible:
+		return
+	_set_action_menu_visible(false)
 	await _play_attack(_player_sprite, animation)
 	action.call()
 	if _manager.turn == CombatManager.Turn.PLAYER_TURN:
-		_menu.visible = true   # the action was refused; nothing was spent
+		_set_action_menu_visible(true)
+
+func _on_end_turn_pressed() -> void:
+	if not _menu.visible or _manager.turn != CombatManager.Turn.PLAYER_TURN:
 		return
+	_set_action_menu_visible(false)
+	_manager.end_player_turn()
 	if _manager.turn != CombatManager.Turn.ENEMY_TURN:
-		return  # combat finished
+		return
 	await get_tree().create_timer(0.35).timeout
 	for slot in _slots:
 		var enemy: Enemy = slot["enemy"]
@@ -479,15 +539,15 @@ func _take_player_action(animation: StringName, action: Callable) -> void:
 		await get_tree().create_timer(0.2).timeout
 	_manager.end_enemy_round()
 	if _manager.turn == CombatManager.Turn.PLAYER_TURN:
-		_menu.visible = true
+		_set_action_menu_visible(true)
 
 func _on_combat_finished(player_won: bool) -> void:
 	_update_turn_label()
-	_menu.visible = false
+	_set_action_menu_visible(false)
 	if player_won:
 		# Enemies fade out as they die (see _on_enemy_health_changed).
 		_award_rewards()
-		await get_tree().create_timer(2).timeout   # let the XP bar settle
+		await get_tree().create_timer(2).timeout
 	else:
 		create_tween().tween_property(_player_sprite, "modulate:a", 0.0, 0.6)
 	await get_tree().create_timer(0.9).timeout
