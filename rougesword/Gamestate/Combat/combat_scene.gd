@@ -12,6 +12,7 @@ const BAR_TEXTURE := preload("res://assets/UI/healthbar.tres")
 const HEALTHBAR_PROGRESS := preload("res://assets/UI/healthbar_progress.tres")
 const XP_BAR_PROGRESS := preload("res://assets/UI/xp_progress.tres")
 
+const BLOCK_COLOR := Color(0.45, 0.75, 1.0)
 const GROUND_Y := 330.0   # everyone's feet go here
 const PLAYER_X := 100.0
 const PLAYER_SCALE := Vector2(2.5, 2.5)
@@ -23,6 +24,7 @@ var _player: Player
 var _player_sprite: AnimatedSprite2D
 var _player_bar: TextureProgressBar
 var _player_hp_label: Label
+var _player_block_label: Label
 var _player_status_row: HBoxContainer
 var _player_xp: TextureProgressBar
 var _player_xp_label: Label
@@ -52,7 +54,8 @@ func _ready() -> void:
 	_player.health_changed.connect(_on_player_health_changed)
 	_player.xp_changed.connect(_on_player_xp_changed)
 	_player.cooldowns_changed.connect(_refresh_skill_buttons)
-	_manager.energy_changed.connect(_on_energy_changed)
+	_player.energy_changed.connect(_on_energy_changed)
+	_player.block_changed.connect(_on_player_block_changed)
 	
 	hud = HUD.instantiate()
 	add_child(hud)
@@ -63,6 +66,7 @@ func _ready() -> void:
 
 	_build_scene(encounter)
 	_player.statuses_changed.connect(_refresh_statuses.bind(_player_status_row, _player))
+	_player.parry_changed.connect(func(_active: bool): _refresh_statuses(_player_status_row, _player))
 	for slot in _slots:
 		slot["enemy"].statuses_changed.connect(_refresh_statuses.bind(slot["status_row"], slot["enemy"]))
 		# Intent text shows damage, which drowsy changes, so refresh on both.
@@ -70,13 +74,14 @@ func _ready() -> void:
 		slot["enemy"].statuses_changed.connect(_refresh_intent.bind(slot))
 		_refresh_intent(slot)
 	_update_bar(_player_bar, _player_hp_label, _player.health, _player.max_health, "HP")
+	_on_player_block_changed(_player.block)
 	_update_bar(_player_xp, _player_xp_label, _player.xp, _player.max_xp, "XP")
 	for i in _slots.size():
 		var enemy: Enemy = _slots[i]["enemy"]
 		_update_bar(_slots[i]["bar"], _slots[i]["hp_label"], enemy.health, enemy.max_health, "HP")
 	_select_first_living()
 	_update_turn_label()
-	_on_energy_changed(_manager.energy, _manager.max_energy)
+	_on_energy_changed(_player.energy, _player.max_energy)
 
 func _build_scene(encounter: EncounterData) -> void:
 	var bg := Sprite2D.new()
@@ -96,6 +101,9 @@ func _build_scene(encounter: EncounterData) -> void:
 	var bar_x := PLAYER_X - BAR_WIDTH / 2.0
 	_player_bar = _make_bar(Vector2(bar_x, GROUND_Y + 8))
 	_player_hp_label = _make_bar_label(Vector2(bar_x, GROUND_Y + 16))
+	# Block pool: just a number beside the HP counter (the bar itself is unchanged).
+	_player_block_label = _make_bar_label(Vector2(bar_x + BAR_WIDTH + 6.0, GROUND_Y + 16))
+	_player_block_label.add_theme_color_override("font_color", BLOCK_COLOR)
 	# Swordsman xp bar (vertical on the left edge of the screen)
 	_player_xp = _make_bar(Vector2(20, 310), BAR_TEXTURE, XP_BAR_PROGRESS, 1.5)
 	_player_xp.fill_mode = TextureProgressBar.FILL_LEFT_TO_RIGHT
@@ -154,8 +162,8 @@ func _build_scene(encounter: EncounterData) -> void:
 	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_fade)
 
-## Basic attack plus one button per unlocked skill. Skills on cooldown are
-## disabled and show the turns remaining.
+## Basic attack, basic block, then one button per unlocked skill. Skills on
+## cooldown are disabled and show the turns remaining.
 func _build_action_menu() -> void:
 	_menu = PanelContainer.new()
 	_menu.position = Vector2(20, 374)
@@ -169,7 +177,7 @@ func _build_action_menu() -> void:
 	_attack_button.pressed.connect(_on_attack_pressed)
 	grid.add_child(_attack_button)
 
-	for skill in _player.unlocked_skills:
+	for skill in _player.combat_skills():
 		var button := _make_action_button(skill.display_name)
 		button.icon = skill.icon
 		button.tooltip_text = "%s\nEnergy: %d   Cooldown: %d turn(s)" % [skill.description, skill.energy_cost, skill.cooldown]
@@ -190,9 +198,9 @@ func _make_action_button(text: String) -> Button:
 	return button
 
 func _refresh_skill_buttons() -> void:
-	var energy := _manager.energy
+	var energy := _player.energy
 	_attack_button.disabled = energy < CombatManager.ATTACK_COST
-	for skill in _player.unlocked_skills:
+	for skill in _player.combat_skills():
 		var button: Button = _skill_buttons.get(skill.skill_id)
 		if button == null:
 			continue
@@ -347,14 +355,19 @@ func _refresh_statuses(row: HBoxContainer, combatant: Combatant) -> void:
 		var stacks := combatant.status_stacks(id)
 		if stacks <= 0:
 			continue
-		var label := Label.new()
-		label.text = "%s %d" % [Status.display_name(id), stacks]
-		label.add_theme_font_size_override("font_size", 14)
-		label.add_theme_color_override("font_color", Status.color(id))
-		label.add_theme_color_override("font_outline_color", Color.BLACK)
-		label.add_theme_constant_override("outline_size", 5)
-		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		row.add_child(label)
+		row.add_child(_make_status_label("%s %d" % [Status.display_name(id), stacks], Status.color(id)))
+	if combatant.parrying:
+		row.add_child(_make_status_label("Parry", BLOCK_COLOR))
+
+func _make_status_label(text: String, color: Color) -> Label:
+	var label := Label.new()
+	label.text = text
+	label.add_theme_font_size_override("font_size", 14)
+	label.add_theme_color_override("font_color", color)
+	label.add_theme_color_override("font_outline_color", Color.BLACK)
+	label.add_theme_constant_override("outline_size", 5)
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return label
 
 ## The enemy's planned action, shown over its head. Hidden once it's dead.
 func _refresh_intent(slot: Dictionary) -> void:
@@ -377,6 +390,9 @@ func _update_turn_label() -> void:
 func _on_player_health_changed(current: int, maximum: int) -> void:
 	_update_bar(_player_bar, _player_hp_label, current, maximum, "HP")
 	GameState.player_health = current
+
+func _on_player_block_changed(current: int) -> void:
+	_player_block_label.text = "Block %d" % current
 
 func _on_player_xp_changed(current: int, maximum: int) -> void:
 	_update_bar(_player_xp, _player_xp_label, current, maximum, "XP")
@@ -463,7 +479,7 @@ func _on_skill_pressed(skill: SkillData) -> void:
 	if not _manager.can_afford(skill.energy_cost):
 		return
 	var target: Enemy = null
-	if not skill.hits_all_enemies:
+	if skill.targets_enemies() and not skill.hits_all_enemies:
 		target = _selected_target()
 		if target == null:
 			return
@@ -490,7 +506,8 @@ func _selected_target() -> Enemy:
 ## lets every living enemy act and hands the turn back.
 func _take_player_action(animation: StringName, action: Callable) -> void:
 	_menu.visible = false
-	await _play_attack(_player_sprite, animation)
+	if animation != &"":   # defensive skills have no swing
+		await _play_attack(_player_sprite, animation)
 	action.call()
 	if _manager.turn == CombatManager.Turn.PLAYER_TURN:
 		_menu.visible = true   # energy left (or the action was refused): still the swordsman's turn

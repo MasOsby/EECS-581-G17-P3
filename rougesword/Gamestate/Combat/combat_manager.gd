@@ -1,20 +1,19 @@
 class_name CombatManager
 extends Node
-## Runs the turn loop. The swordsman starts every turn with full energy and can
-## act as many times as his energy allows (basic attack = 1, skills cost their
-## SkillData.energy_cost). The turn ends when he runs out of energy or ends it
-## himself, then every living enemy acts. Skill cooldowns tick down once per
-## round, and each combatant's statuses tick at the end of its own turn.
+## Runs the turn loop. The swordsman starts every turn with full energy (kept
+## on the Player, since relics change it) and can act as many times as his
+## energy allows (basic attack = 1, skills cost their SkillData.energy_cost).
+## The turn ends when he runs out of energy or ends it himself, then every
+## living enemy acts. Skill cooldowns tick down once per round, and each
+## combatant's statuses tick at the end of its own turn. The swordsman's block
+## and parry run out at the start of his next turn.
 
-signal energy_changed(current: int, maximum: int)
 signal turn_changed(turn: Turn)
 signal combat_finished(player_won: bool)
 enum Turn { PLAYER_TURN, ENEMY_TURN, FINISHED }
 const ATTACK_COST := 1
 var turn: Turn = Turn.PLAYER_TURN
 var turn_indicator: int = 1
-@export_range(1, 20) var max_energy: int = 3
-var energy: int = 3
 var player: Player
 var enemies: Array[Enemy] = []
 
@@ -23,7 +22,7 @@ func setup(p: Player, wave: Array[Enemy]) -> void:
 	enemies = wave
 	turn = Turn.PLAYER_TURN
 	turn_indicator = 1
-	energy = max_energy
+	player.start_turn(turn_indicator)
 
 func living_enemies() -> Array[Enemy]:
 	var living: Array[Enemy] = []
@@ -36,24 +35,21 @@ func all_enemies_dead() -> bool:
 	return living_enemies().is_empty()
 
 func can_afford(cost: int) -> bool:
-	return turn == Turn.PLAYER_TURN and cost >= 0 and energy >= cost
-
-func _spend_energy(cost: int) -> void:
-	energy -= cost
-	energy_changed.emit(energy, max_energy)
+	return turn == Turn.PLAYER_TURN and player.can_afford(cost)
 
 func player_attack(target: Enemy) -> void:
 	if turn != Turn.PLAYER_TURN or target == null or not target.alive:
 		return
 	if not can_afford(ATTACK_COST):
 		return
-	_spend_energy(ATTACK_COST)
+	player.spend_energy(ATTACK_COST)
 	player.attack(target)
 	_after_player_action()
 
 ## Uses a skill. `target` is the selected enemy; skills that hit all enemies
-## ignore it. Returns false (and the turn is NOT spent) if the skill is on
-## cooldown, isn't one the player has unlocked, or there's nothing to hit.
+## ignore it, and defensive skills (block, recover, parry) don't need one.
+## Returns false (and the turn is NOT spent) if the skill is on cooldown, costs
+## too much, or needs a target and there's nothing to hit.
 func player_use_skill(skill: SkillData, target: Enemy) -> bool:
 	if turn != Turn.PLAYER_TURN or skill == null:
 		return false
@@ -64,11 +60,11 @@ func player_use_skill(skill: SkillData, target: Enemy) -> bool:
 		targets = living_enemies()
 	elif target != null and target.alive:
 		targets.append(target)
-	if targets.is_empty():
+	if skill.targets_enemies() and targets.is_empty():
 		return false
 	if not player.use_skill(skill, targets):
 		return false
-	_spend_energy(skill.energy_cost)
+	player.spend_energy(skill.energy_cost)
 	_after_player_action()
 	return true
 
@@ -78,7 +74,7 @@ func _after_player_action() -> void:
 	if all_enemies_dead():
 		_finish(true)
 		return
-	if energy < ATTACK_COST:
+	if player.energy < ATTACK_COST:
 		end_player_turn()
 
 ## Ends the swordsman's turn (called automatically at 0 energy, or by the
@@ -102,6 +98,8 @@ func enemy_attack(attacker: Enemy) -> void:
 	attacker.act(player)
 	if not player.alive:
 		_finish(false)
+	elif all_enemies_dead():
+		_finish(true)   # a parry can reflect the killing blow
 
 ## Ends one enemy's turn: its statuses tick. The last enemy burning/bleeding
 ## to death wins the fight for the player.
@@ -118,10 +116,9 @@ func end_enemy_round() -> void:
 	player.tick_cooldowns()
 	for enemy in living_enemies():
 		enemy.plan_intent()   # decide (and show) what each enemy does next
-	energy = max_energy
-	energy_changed.emit(energy, max_energy)
 	turn_indicator += 1
 	turn = Turn.PLAYER_TURN
+	player.start_turn(turn_indicator)   # refill energy, drop block and parry
 	turn_changed.emit(turn)
 
 func _finish(player_won: bool) -> void:

@@ -23,12 +23,23 @@ extends Resource
 @export var status_id: StringName = &""      # a Status id (fire, bleed, poison, drowsy); empty = none
 @export var status_stacks: int = 0           # stacks applied to each target that survives the hit(s)
 
+@export_group("Defense")
+@export var block_amount: int = 0            # block gained (relics add to it); lasts until the start of the swordsman's next turn
+@export var heal_amount: int = 0             # HP restored (halved while on fire)
+@export var grants_parry: bool = false       # the next attack against the swordsman is negated and reflected until his next turn
+
+## True if this skill hits enemies. Defensive skills set hits = 0 and need no target.
+func targets_enemies() -> bool:
+	return hits > 0
+
 ## Damage this skill deals to `target` in one hit. A drowsy user deals half
 ## (rounded down); an execute that triggers is a kill, so drowsy doesn't blunt it.
+## The user's flat attack bonus (relics) is added before drowsy scales it, and
+## is not multiplied by damage_multiplier.
 func damage_against(user: Combatant, target: Combatant) -> int:
 	if execute_threshold > 0.0 and target.health <= int(ceil(target.max_health * execute_threshold)):
 		return target.health
-	var dealt := floori(user.base_damage * damage_multiplier * user.damage_factor())
+	var dealt := floori((user.base_damage * damage_multiplier + user.attack_bonus()) * user.damage_factor())
 	return maxi(0 if user.has_status(Status.DROWSY) else 1, dealt)
 
 ## True if this skill inflicts a status.

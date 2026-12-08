@@ -28,9 +28,7 @@ func damage_for(user: Combatant) -> int:
 func execute(user: Combatant, target: Combatant) -> void:
 	match kind:
 		Kind.ATTACK:
-			target.take_damage(damage_for(user))
-			if status_id != &"" and status_stacks > 0:
-				target.add_status(status_id, status_stacks)
+			target.receive_attack(user, damage_for(user), status_id, status_stacks)
 
 ## Short text for the overhead display, e.g. "Attack 2" or "Attack 2 + Fire 3".
 func text(user: Combatant) -> String:

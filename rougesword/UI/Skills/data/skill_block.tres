@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://UI/Skills/data/skill_data.gd" id="1_skill"]
+[ext_resource type="Texture2D" path="res://UI/Skills/Defense/Block.tres" id="2_icon"]
+
+[resource]
+script = ExtResource("1_skill")
+skill_id = &"block"
+display_name = "Block"
+description = "Raise your guard, blocking 3 damage until your next turn. Poison ignores block."
+icon = ExtResource("2_icon")
+energy_cost = 1
+cooldown = 1
+hits = 0
+animation = &""
+block_amount = 3
+heal_amount = 0
+grants_parry = false

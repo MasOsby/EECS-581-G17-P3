@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="RelicData" format=3 uid="uid://gqbc0okl2vqt"]
+
+[ext_resource type="Texture2D" uid="uid://bpwkfnv3dyh38" path="res://assets/UI/Icons.png" id="1_a03wn"]
+[ext_resource type="Script" uid="uid://d1hdkgsmkh8pm" path="res://Relics/relic_data.gd" id="1_relic"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rbc4s"]
+atlas = ExtResource("1_a03wn")
+region = Rect2(480, 1312, 32, 32)
+filter_clip = true
+
+[resource]
+script = ExtResource("1_relic")
+relic_id = &"sword_relic"
+display_name = "Sword Relic"
+description = "+2 damage on all attacks and skills. Does not boost poison, fire, bleed or parry damage."
+icon = SubResource("AtlasTexture_rbc4s")
+amount = 2
