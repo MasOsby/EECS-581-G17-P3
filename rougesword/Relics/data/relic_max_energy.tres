@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="RelicData" format=3 uid="uid://bj2ao5nyhphp8"]
+
+[ext_resource type="Texture2D" uid="uid://bpwkfnv3dyh38" path="res://assets/UI/Icons.png" id="1_0bkll"]
+[ext_resource type="Script" uid="uid://d1hdkgsmkh8pm" path="res://Relics/relic_data.gd" id="1_relic"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eapfc"]
+atlas = ExtResource("1_0bkll")
+region = Rect2(0, 2048, 32, 32)
+
+[resource]
+script = ExtResource("1_relic")
+relic_id = &"max_energy_relic"
+display_name = "Max Energy Relic"
+description = "+1 maximum energy for the rest of the run."
+icon = SubResource("AtlasTexture_eapfc")
+effect = 2

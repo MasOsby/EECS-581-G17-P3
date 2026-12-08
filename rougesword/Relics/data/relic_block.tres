@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="RelicData" format=3 uid="uid://dtyp34msuvhan"]
+
+[ext_resource type="Script" uid="uid://d1hdkgsmkh8pm" path="res://Relics/relic_data.gd" id="1_relic"]
+[ext_resource type="Texture2D" uid="uid://bpwkfnv3dyh38" path="res://assets/UI/Icons.png" id="1_xotbi"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xotbi"]
+atlas = ExtResource("1_xotbi")
+region = Rect2(192, 4288, 32, 32)
+filter_clip = true
+
+[resource]
+script = ExtResource("1_relic")
+relic_id = &"block_relic"
+display_name = "Block Relic"
+description = "+2 block every time you block."
+icon = SubResource("AtlasTexture_xotbi")
+effect = 1
+amount = 2

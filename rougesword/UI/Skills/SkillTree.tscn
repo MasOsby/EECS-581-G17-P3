@@ -21,6 +21,10 @@
 [ext_resource type="Resource" path="res://UI/Skills/data/skill_flame_strike.tres" id="sd_flame"]
 [ext_resource type="Resource" path="res://UI/Skills/data/skill_poison_strike.tres" id="sd_poison"]
 [ext_resource type="Resource" path="res://UI/Skills/data/skill_drowsy_strike.tres" id="sd_drowsy"]
+[ext_resource type="Resource" path="res://UI/Skills/data/skill_block.tres" id="sd_block"]
+[ext_resource type="Resource" path="res://UI/Skills/data/skill_recover.tres" id="sd_recover"]
+[ext_resource type="Resource" path="res://UI/Skills/data/skill_parry.tres" id="sd_parry"]
+[ext_resource type="Resource" path="res://UI/Skills/data/skill_super_block.tres" id="sd_superblock"]
 [ext_resource type="Script" path="res://UI/Skills/skill_tree.gd" id="14_tree"]
 
 [node name="SkillTree" type="Control" unique_id=1337796242]
@@ -98,6 +102,7 @@ offset_left = 88.0
 offset_top = 191.0
 offset_right = 128.0
 offset_bottom = 231.0
+skill_data = ExtResource("sd_block")
 
 [node name="Label" type="Label" parent="Panel/Block" unique_id=341117251]
 layout_mode = 0
@@ -107,7 +112,7 @@ offset_right = 45.0
 offset_bottom = -152.0
 text = "Defense"
 
-[node name="Cleanse" parent="Panel/Block" unique_id=1827933195 instance=ExtResource("1_sksvy")]
+[node name="Recover" parent="Panel/Block" unique_id=1827933195 instance=ExtResource("1_sksvy")]
 layout_mode = 0
 offset_left = 1.0
 offset_top = -74.0
@@ -115,8 +120,9 @@ offset_right = 41.0
 offset_bottom = -34.0
 disabled = true
 texture_normal = ExtResource("2_gydup")
+skill_data = ExtResource("sd_recover")
 
-[node name="Parry" parent="Panel/Block/Cleanse" unique_id=787524924 instance=ExtResource("1_sksvy")]
+[node name="Parry" parent="Panel/Block/Recover" unique_id=787524924 instance=ExtResource("1_sksvy")]
 layout_mode = 0
 offset_left = 46.0
 offset_top = -78.0
@@ -124,8 +130,9 @@ offset_right = 86.0
 offset_bottom = -38.0
 disabled = true
 texture_normal = ExtResource("3_8sfsl")
+skill_data = ExtResource("sd_parry")
 
-[node name="SuperBlock" parent="Panel/Block/Cleanse" unique_id=2021733073 instance=ExtResource("1_sksvy")]
+[node name="SuperBlock" parent="Panel/Block/Recover" unique_id=2021733073 instance=ExtResource("1_sksvy")]
 layout_mode = 0
 offset_left = -54.0
 offset_top = -76.0
@@ -133,6 +140,7 @@ offset_right = -14.0
 offset_bottom = -36.0
 disabled = true
 texture_normal = ExtResource("4_vfgld")
+skill_data = ExtResource("sd_superblock")
 
 [node name="SweepStrike" parent="Panel" unique_id=1769888459 instance=ExtResource("1_sksvy")]
 layout_mode = 0

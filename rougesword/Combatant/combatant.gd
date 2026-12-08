@@ -4,6 +4,8 @@ extends RefCounted
 
 signal health_changed(current: int, maximum: int)
 signal statuses_changed
+signal block_changed(current: int)
+signal parry_changed(active: bool)
 
 ## Drowsy combatants deal this fraction of their normal damage (rounded down).
 const DROWSY_DAMAGE_MULTIPLIER := 0.5
@@ -20,6 +22,10 @@ var alive: bool = true
 ## Damage absorbed before health is touched.
 var block: int = 0
 
+## While true, the next attack made against this combatant is negated and
+## reflected back at its attacker (damage and statuses).
+var parrying: bool = false
+
 ## status id (see Status) -> stacks remaining
 var statuses: Dictionary = {}
 
@@ -31,6 +37,7 @@ func take_damage(amount: int, bypass_block: bool = false) -> void:
 		var absorbed := mini(block, amount)
 		block -= absorbed
 		amount -= absorbed
+		block_changed.emit(block)
 	health = maxi(0, health - amount)
 	health_changed.emit(health, max_health)
 	if health == 0:
@@ -51,11 +58,52 @@ func heal(amount: int) -> int:
 func damage_factor() -> float:
 	return DROWSY_DAMAGE_MULTIPLIER if has_status(Status.DROWSY) else 1.0
 
+## Flat damage added to every attack this combatant makes (the swordsman's
+## relics). Not added to statuses or to parried damage.
+func attack_bonus() -> int:
+	return 0
+
 func attack(target: Combatant) -> void:
-	target.take_damage(floori(base_damage * damage_factor()))
+	target.take_damage(floori((base_damage + attack_bonus()) * damage_factor()))
+
+# Block and parry
+
+func gain_block(amount: int) -> void:
+	if not alive or amount <= 0:
+		return
+	block += amount
+	block_changed.emit(block)
+
+func clear_block() -> void:
+	if block == 0:
+		return
+	block = 0
+	block_changed.emit(block)
+
+func set_parrying(active: bool) -> void:
+	if parrying == active:
+		return
+	parrying = active
+	parry_changed.emit(parrying)
+
+## An attack landing on this combatant: `damage` plus an optional status.
+## A parry negates all of it and hands it to the attacker instead.
+func receive_attack(attacker: Combatant, damage: int, status_id: StringName = &"", stacks: int = 0) -> void:
+	var inflicts := status_id != &"" and stacks > 0
+	if parrying:
+		set_parrying(false)
+		if attacker != null and attacker.alive:
+			attacker.take_damage(damage)
+			if inflicts:
+				attacker.add_status(status_id, stacks)   # no-op if the reflect killed it
+		return
+	take_damage(damage)
+	if inflicts:
+		add_status(status_id, stacks)
 
 func die() -> void:
 	alive = false
+	parrying = false
 	clear_statuses()
 
 # Statuses

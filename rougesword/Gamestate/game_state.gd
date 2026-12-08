@@ -5,6 +5,11 @@ extends Node
 
 signal state_changed(new_state)
 signal skill_points_changed(points: int)
+signal relics_changed
+
+## Testing aid: shows a "toggle relics" panel inside the relic box so relics can
+## be granted without the shop. Set to false once the shop sells them.
+const DEBUG_RELICS := true
 enum State { MAIN_MENU, MAP, COMBAT, VICTORY, DEATH, SKILLS, REST}
 
 var state: State = State.MAIN_MENU	
@@ -25,6 +30,9 @@ var player_xp: int = 0
 var player_max_xp: int = 10
 var player_level: int = 1
 var player_skills: Array[SkillData] = []
+
+## Relics owned this run (each at most once). Cleared when a run ends.
+var player_relics: Array[RelicData] = []
 
 ## Starts a run. Pass a seed to replay a map; otherwise a random one is chosen.
 func start_run(seed_value: int = -1) -> void:
@@ -47,6 +55,8 @@ func arrive_at(node_id: int) -> void:
 		visited.append(node_id)
 
 func change_state(new_state: State) -> void:
+	if new_state == State.MAIN_MENU:
+		clear_relics()   # every way a run ends (death, victory, quitting) lands here
 	state = new_state
 	state_changed.emit(new_state)
 
@@ -58,6 +68,7 @@ func reset_player_progress() -> void:
 	player_max_xp = 10
 	player_level = 1
 	player_skills.clear()
+	clear_relics()
 
 func current_encounter() -> EncounterData:
 	return load(map.nodes[current_node].encounter_path) as EncounterData
@@ -67,6 +78,52 @@ func has_skill(skill: SkillData) -> bool:
 		if owned.skill_id == skill.skill_id:
 			return true
 	return false
+
+# Relics
+
+func has_relic(relic: RelicData) -> bool:
+	for owned in player_relics:
+		if owned.relic_id == relic.relic_id:
+			return true
+	return false
+
+## Adds a relic for the rest of the run. Returns false if it is already owned.
+func add_relic(relic: RelicData) -> bool:
+	if has_relic(relic):
+		return false
+	player_relics.append(relic)
+	relics_changed.emit()
+	return true
+
+func remove_relic(relic: RelicData) -> void:
+	for i in player_relics.size():
+		if player_relics[i].relic_id == relic.relic_id:
+			player_relics.remove_at(i)
+			relics_changed.emit()
+			return
+
+func clear_relics() -> void:
+	if player_relics.is_empty():
+		return
+	player_relics.clear()
+	relics_changed.emit()
+
+## Sum of `amount` over owned relics with this effect.
+func relic_total(effect: RelicData.Effect) -> int:
+	var total := 0
+	for relic in player_relics:
+		if relic.effect == effect:
+			total += relic.amount
+	return total
+
+## Free energy on turn `turn_number` (1 = first turn of a fight) from
+## turn-energy relics: turn x gives x * amount, for the relic's first `turns` turns.
+func turn_energy_bonus(turn_number: int) -> int:
+	var total := 0
+	for relic in player_relics:
+		if relic.effect == RelicData.Effect.TURN_ENERGY and turn_number <= relic.turns:
+			total += turn_number * relic.amount
+	return total
 
 func try_unlock_skill(skill: SkillData) -> bool:
 	if has_skill(skill):

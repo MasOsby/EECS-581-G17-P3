@@ -11,6 +11,7 @@ signal unlock_failed
 @onready var panel: Panel = $Panel
 @onready var label: Label = $MarginContainer/Label
 @onready var line_2d: Line2D = $Line2D
+@onready var margin: MarginContainer = $MarginContainer
 
 #signal skill_unlocked(skill: SkillData)
 #
@@ -18,6 +19,10 @@ signal unlock_failed
 #@export var point_cost: int = 1
 
 func _ready():
+	# The label's container sits over the whole button; let hover and clicks reach the button.
+	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if skill_data != null:
+		tooltip_text = "%s\n%s" % [skill_data.display_name, skill_data.description]   # also the fallback text
 	if get_parent() is SkillNode:
 		line_2d.add_point(global_position + size / 2)
 		line_2d.add_point(get_parent().global_position + size / 2)
@@ -30,6 +35,12 @@ var level : int = 0:
 		level = value
 		label.text = str(level) + "/1"
 
+
+## Hover tooltip: the skill's name over its description.
+func _make_custom_tooltip(_for_text: String) -> Object:
+	if skill_data == null:
+		return null
+	return TooltipBuilder.build(skill_data.display_name, skill_data.description)
 
 func _on_pressed() -> void:
 	# Unlocking costs skill points. Not enough? Undo the toggle and say so.
