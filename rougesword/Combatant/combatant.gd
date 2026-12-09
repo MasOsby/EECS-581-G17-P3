@@ -47,6 +47,13 @@ func heal(amount: int) -> int:
 	health_changed.emit(health, max_health)
 	return health - before
 
+#Function Prototypes for potion statuses
+#func gain_energy(amount: int) -> int:
+	#pass
+
+#func gain_block(amount: int) -> int:
+	#pass
+
 ## Multiplier on every point of damage this combatant deals (drowsy halves it).
 func damage_factor() -> float:
 	return DROWSY_DAMAGE_MULTIPLIER if has_status(Status.DROWSY) else 1.0

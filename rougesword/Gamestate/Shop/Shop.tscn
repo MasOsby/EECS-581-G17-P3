@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://b7wu5cqqm4jp0" path="res://assets/UI/Shop/ShopUI/ShopMenu.tres" id="1_8gvc2"]
 [ext_resource type="Script" uid="uid://bwi11k1xjtxyp" path="res://Gamestate/Shop/shop.gd" id="1_gdsx4"]
 [ext_resource type="PackedScene" uid="uid://dx0ig8qd4n8nc" path="res://Gamestate/Shop/SellItem.tscn" id="2_8pnps"]
-[ext_resource type="Script" uid="uid://bjmartpa153wh" path="res://Gamestate/Shop/shop_item_data.gd" id="3_ilcgw"]
+[ext_resource type="Script" uid="uid://bjmartpa153wh" path="res://UI/HUD/Inventory/Item/item_data.gd" id="3_ilcgw"]
 [ext_resource type="Resource" uid="uid://doi5x0ksv7yk" path="res://Gamestate/Shop/ShopItem/Potion_Small.tres" id="4_dsbn3"]
 [ext_resource type="Texture2D" uid="uid://wmymv7sp5ji1" path="res://assets/UI/gold.tres" id="4_v1r41"]
 [ext_resource type="Resource" uid="uid://btytxxo4rjkpw" path="res://Gamestate/Shop/ShopItem/Potion_Regular.tres" id="5_pwd54"]
@@ -11,13 +11,12 @@
 [ext_resource type="Resource" uid="uid://0mmiqgmchnni" path="res://Gamestate/Shop/ShopItem/Block_Up.tres" id="7_2ly8g"]
 [ext_resource type="Resource" uid="uid://bndxkio5r0mos" path="res://Gamestate/Shop/ShopItem/Energy_Up_Small.tres" id="8_h5ws4"]
 [ext_resource type="Resource" uid="uid://b67gloe17b3ak" path="res://Gamestate/Shop/ShopItem/Energy_Up_Large.tres" id="9_epnur"]
-[ext_resource type="PackedScene" uid="uid://r6limm6puout" path="res://UI/HUD/Inventory/player_inventory.tscn" id="12_h5ws4"]
+[ext_resource type="PackedScene" uid="uid://r6limm6puout" path="res://UI/HUD/Inventory/inventory.tscn" id="12_h5ws4"]
 
-[node name="Shop" type="Control" unique_id=225521257 node_paths=PackedStringArray("inventory", "item_container", "exit_button")]
+[node name="Shop" type="Control" unique_id=225521257 node_paths=PackedStringArray("item_container", "exit_button")]
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_gdsx4")
-inventory = NodePath("PlayerInventory")
 sell_item = ExtResource("2_8pnps")
 item_container = NodePath("HFlowContainer")
 stock = Array[ExtResource("3_ilcgw")]([ExtResource("4_dsbn3"), ExtResource("5_pwd54"), ExtResource("6_2ly8g"), ExtResource("7_2ly8g"), ExtResource("8_h5ws4"), ExtResource("9_epnur")])
@@ -79,13 +78,6 @@ layout_mode = 2
 autowrap_mode = 2
 max_lines_visible = 10
 
-[node name="PlayerInventory" parent="." unique_id=771277422 instance=ExtResource("12_h5ws4")]
-layout_mode = 0
-offset_left = 69.0
-offset_top = 347.0
-offset_right = 69.0
-offset_bottom = 458.0
-
 [node name="Button" type="Button" parent="." unique_id=178822342]
 layout_mode = 0
 offset_left = 489.0
@@ -93,3 +85,11 @@ offset_top = 349.0
 offset_right = 596.0
 offset_bottom = 392.0
 text = "Go Onward"
+
+[node name="InventoryWindow" parent="." unique_id=438511456 instance=ExtResource("12_h5ws4")]
+z_index = 1
+layout_mode = 0
+offset_left = 32.0
+offset_top = 300.0
+offset_right = 78.0
+offset_bottom = 460.0

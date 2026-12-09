@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="ShopItemData" format=3 uid="uid://btytxxo4rjkpw"]
 
 [ext_resource type="Texture2D" uid="uid://d3sj07qoq7pl5" path="res://assets/UI/Shop/Items/Potion_Regular.tres" id="1_303kj"]
-[ext_resource type="Script" uid="uid://bjmartpa153wh" path="res://Gamestate/Shop/shop_item_data.gd" id="1_rhkr7"]
-[ext_resource type="PackedScene" uid="uid://8gtdljvpbhmy" path="res://UI/HUD/Inventory/item.tscn" id="2_8si6c"]
+[ext_resource type="Script" uid="uid://bjmartpa153wh" path="res://UI/HUD/Inventory/Item/item_data.gd" id="1_rhkr7"]
+[ext_resource type="PackedScene" uid="uid://8gtdljvpbhmy" path="res://UI/HUD/Inventory/Item/item.tscn" id="2_8si6c"]
 
 [resource]
 script = ExtResource("1_rhkr7")

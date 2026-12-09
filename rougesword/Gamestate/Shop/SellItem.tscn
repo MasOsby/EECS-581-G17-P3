@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://6rl2h3nc2uxg" path="res://Gamestate/Shop/sell_item.gd" id="1_04eca"]
 [ext_resource type="Texture2D" uid="uid://dwpfh6r3ef2qf" path="res://assets/UI/Shop/ShopUI/ShopBackground.tres" id="1_bvsal"]
 [ext_resource type="Texture2D" uid="uid://c2wyv17gn2emo" path="res://assets/UI/Shop/gold_icon.tres" id="2_04eca"]
-[ext_resource type="PackedScene" uid="uid://8gtdljvpbhmy" path="res://UI/HUD/Inventory/item.tscn" id="2_f541q"]
+[ext_resource type="PackedScene" uid="uid://8gtdljvpbhmy" path="res://UI/HUD/Inventory/Item/item.tscn" id="2_f541q"]
 [ext_resource type="Texture2D" uid="uid://bl3jm7ijuolcy" path="res://assets/UI/Shop/Items/Potion_Small.tres" id="2_m1kks"]
 
 [node name="SellItem" type="Control" unique_id=281298683 node_paths=PackedStringArray("item")]

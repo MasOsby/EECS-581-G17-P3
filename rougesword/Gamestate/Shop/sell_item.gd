@@ -7,8 +7,8 @@ class_name SellItem
 @onready var price_label : Label = $Background/Price
 
 #For shop when item is hovered over to get description
-signal item_hovered(data: ShopItemData, is_hovering: bool)
-var item_data: ShopItemData
+signal item_hovered(data: ItemData, is_hovering: bool)
+var item_data: ItemData
 
 #Notify when the item is purchased
 signal purchased(item_data: Item, amount: int)
@@ -16,8 +16,12 @@ signal purchased(item_data: Item, amount: int)
 #Item properties
 @export var item_name: String = "Potion"
 @export var price: int = 10
-@export var amount: int = 1
+@export var quantity: int = 1
 @export var description: String = ""
+@export var type : ItemData.PotionType
+@export var health_gain : int
+@export var energy_gain : int
+@export var block_gain : int
 
 @export var item_scene: PackedScene
 
@@ -30,15 +34,16 @@ func _ready() -> void:
 		item.mouse_exited.connect(_on_item_mouse_exited)
 
 #Create new sell item
-func setup(data: ShopItemData) -> void:
+func setup(data: ItemData) -> void:
 	if not data:
 		return
 	item_data = data
 	item_name = data.item_name
 	description = data.description
 	price = data.price
-	amount = data.amount
-	item_scene = data.item_scene
+	quantity = data.quantity
+	type = data.type
+	#item_scene = data.item_scene
 	if item and data.icon:
 		item.texture = data.icon
 		
@@ -76,9 +81,8 @@ func _try_buy() -> void:
 	if item_scene:
 		bought_item = item_scene.instantiate() as Item
 		if bought_item:
-			bought_item.set_data(item_name, icon_tex, amount)
-
-	purchased.emit(bought_item, amount)
+			bought_item.set_data(item_name, icon_tex, quantity, type, health_gain, block_gain, energy_gain)
+	purchased.emit(bought_item)
 	queue_free()
 
 #Handle when item in shop is clicked

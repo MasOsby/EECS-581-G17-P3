@@ -3,11 +3,11 @@ class_name Shop
 
 var player = Player
 
-@export var inventory: Inventory
+@onready var inventory: Inventory = $InventoryWindow
 
 @export var sell_item: PackedScene
 @export var item_container: HFlowContainer
-@export var stock: Array[ShopItemData] = []
+@export var stock: Array[ItemData] = []
 @export var exit_button: BaseButton
 
 # Player Gold
@@ -21,14 +21,20 @@ var player = Player
 var idle_prompt: String = "Hover over an item to see its effect."
 
 func _ready() -> void:
+	#Instatiate Shop
 	_stock_shop()
 	
+	print("inventory in tree: ", inventory.is_inside_tree())
+		
+	#Connect signals for gold change
 	if not GameState.gold_changed.is_connected(_on_gold_changed):
 		GameState.gold_changed.connect(_on_gold_changed)
-		
+	
+	#Connect exit button signal
 	if exit_button and not exit_button.pressed.is_connected(_on_exit_button_pressed):
 		exit_button.pressed.connect(_on_exit_button_pressed)
-
+	
+	#Update global player gold when an item is bought
 	_on_gold_changed(GameState.player_gold)
 
 func _stock_shop() -> void:
@@ -43,16 +49,13 @@ func _stock_shop() -> void:
 		sell_item_instance.setup(entry)
 		sell_item_instance.item_hovered.connect(_on_sell_item_hovered)
 		sell_item_instance.purchased.connect(_on_sell_item_purchased)
-		
-func _exit_tree() -> void:
-	if GameState.gold_changed.is_connected(_on_gold_changed):
-		GameState.gold_changed.disconnect(_on_gold_changed)
+	
 
 #Purchase item and place into player inventory
-func _on_sell_item_purchased(bought_item: Item, amount: int) -> void:
+func _on_sell_item_purchased(bought_item: Item) -> void:
 	if inventory:
-		print(bought_item.icon)
-		inventory.add_item(bought_item, amount)
+		print(bought_item.item_name)
+		inventory.add_item(bought_item)
 	elif bought_item:
 		bought_item.queue_free()
 
@@ -61,6 +64,7 @@ func _on_gold_changed(new_gold: int) -> void:
 	if gold:
 		gold.text = str(new_gold)
 
+#Text shown in menu when an item is not hovered
 func _show_idle_prompt() -> void:
 	if not description_label:
 		return
@@ -70,7 +74,7 @@ func _show_idle_prompt() -> void:
 		
 		
 #Display description or idle text
-func _on_sell_item_hovered(data: ShopItemData, is_hovering: bool) -> void:
+func _on_sell_item_hovered(data: ItemData, is_hovering: bool) -> void:
 	if not description_label:
 		return
 
@@ -82,12 +86,13 @@ func _on_sell_item_hovered(data: ShopItemData, is_hovering: bool) -> void:
 	if description_panel:
 		description_panel.visible = true
 
+#Handling when exit button is pressed
 func _on_exit_button_pressed() -> void:
 	_exit_shop()
 	
-
+#
 func _exit_shop() -> void:
-	_save_inventory()
+	#_save_inventory()
 
 	if GameState.has_method("change_state"):
 		GameState.change_state(GameState.State.MAP)
@@ -96,10 +101,6 @@ func _exit_shop() -> void:
 
 	queue_free()
 
-
-func _save_inventory() -> void:
-	if inventory:
-		GameState.player_inventory = inventory.export_data()
 
 
 		

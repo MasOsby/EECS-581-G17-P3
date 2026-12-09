@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://wmymv7sp5ji1" path="res://assets/UI/gold.tres" id="1_0ktxb"]
 [ext_resource type="Script" uid="uid://c2rncsfkv7ke5" path="res://UI/HUD/hud.gd" id="1_53dev"]
 [ext_resource type="Texture2D" uid="uid://bmchj1ga2n5ab" path="res://assets/UI/skillpts.tres" id="3_dm5mv"]
-[ext_resource type="PackedScene" uid="uid://r6limm6puout" path="res://UI/HUD/Inventory/player_inventory.tscn" id="4_7v3yo"]
+[ext_resource type="PackedScene" uid="uid://r6limm6puout" path="res://UI/HUD/Inventory/inventory.tscn" id="4_7v3yo"]
 
 [node name="Hud" type="CanvasLayer" unique_id=976107513]
 script = ExtResource("1_53dev")
@@ -38,7 +38,8 @@ offset_top = 49.0
 offset_right = 624.0
 offset_bottom = 72.0
 
-[node name="PlayerInventory" parent="." unique_id=771277422 instance=ExtResource("4_7v3yo")]
-offset_left = 7.0
-offset_top = 52.0
-offset_bottom = 166.0
+[node name="InventoryWindow" parent="." unique_id=438511456 instance=ExtResource("4_7v3yo")]
+offset_left = 547.0
+offset_top = 72.0
+offset_right = 593.0
+offset_bottom = 232.0

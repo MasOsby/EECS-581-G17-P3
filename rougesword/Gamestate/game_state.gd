@@ -86,3 +86,4 @@ func try_unlock_skill(skill: SkillData) -> bool:
 	player_skills.append(skill)
 	skill_points_changed.emit(player_skillpts)
 	return true
+	
