@@ -35,6 +35,7 @@ var _hint: Label
 var _fade: ColorRect
 var _slots: Array[Dictionary] = []
 var _selected: int = 0
+var _floor_label: Label
 
 func _ready() -> void:
 	var encounter := GameState.current_encounter()
@@ -116,12 +117,22 @@ func _build_scene(encounter: EncounterData) -> void:
 
 	_hint = Label.new()
 	_hint.add_theme_font_size_override("font_size", 12)
-	_hint.position = Vector2(16, 36)
+	_hint.position = Vector2(108, 34)
+	_hint.add_theme_color_override("font_color", Color(0.75, 0.75, 0.75))
 	_hint.add_theme_color_override("font_outline_color", Color.BLACK)
 	_hint.add_theme_constant_override("outline_size", 4)
 	_hint.text = "Click an enemy to target it"
 	_hint.visible = encounter.enemies.size() > 1
 	add_child(_hint)
+
+	_floor_label = Label.new()
+	_floor_label.add_theme_font_size_override("font_size", 12)
+	_floor_label.position = Vector2(18, 34)
+	_floor_label.add_theme_color_override("font_color", Color(0.75, 0.75, 0.75))
+	_floor_label.add_theme_color_override("font_outline_color", Color.BLACK)
+	_floor_label.add_theme_constant_override("outline_size", 4)
+	_floor_label.text = "Floor %d" % GameState.map.nodes[GameState.current_node].tier
+	add_child(_floor_label)
 
 	_build_action_menu()
 
