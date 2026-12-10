@@ -60,6 +60,10 @@ func _ready() -> void:
 	hud = HUD.instantiate()
 	add_child(hud)
 	hud.bind_player(_player)
+	# Potions: usable (free, unlimited) on the swordsman's turn; discardable any time.
+	hud.inventory.use_filter = _can_use_item
+	hud.inventory.discard_allowed = true
+	hud.inventory.use_requested.connect(_on_item_use_requested)
 
 	for i in wave.size():
 		wave[i].health_changed.connect(_on_enemy_health_changed.bind(i))
@@ -485,6 +489,26 @@ func _on_skill_pressed(skill: SkillData) -> void:
 			return
 	await _take_player_action(skill.animation, func(): _manager.player_use_skill(skill, target))
 	
+## Potions can be drunk on the swordsman's turn, while the action menu is up
+## (not mid-animation). A health potion needs missing health.
+func _can_use_item(item: ItemData) -> bool:
+	if _manager.turn != CombatManager.Turn.PLAYER_TURN or not _menu.visible:
+		return false
+	match item.type:
+		ItemData.PotionType.HEALTH:
+			return _player.health < _player.max_health
+		ItemData.PotionType.BLOCK, ItemData.PotionType.ENERGY:
+			return true
+	return false
+
+func _on_item_use_requested(slot: int) -> void:
+	var item := GameState.player_inventory[slot]
+	if item == null or not _can_use_item(item):
+		return
+	if _manager.player_use_item(item):
+		GameState.remove_item_at(slot)   # one use only
+		_refresh_skill_buttons()
+
 func _on_end_turn_pressed() -> void:
 	if _manager.turn != CombatManager.Turn.PLAYER_TURN or not _menu.visible:
 		return

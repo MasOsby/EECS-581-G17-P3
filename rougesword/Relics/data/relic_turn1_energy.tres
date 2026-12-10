@@ -3,15 +3,16 @@
 [ext_resource type="Texture2D" uid="uid://bpwkfnv3dyh38" path="res://assets/UI/Icons.png" id="1_5txhx"]
 [ext_resource type="Script" uid="uid://d1hdkgsmkh8pm" path="res://Relics/relic_data.gd" id="1_q1ke6"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_nkkno"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_5txhx"]
 atlas = ExtResource("1_5txhx")
-region = Rect2(32, 2048, 32, 32)
+region = Rect2(320, 1312, 32, 32)
+filter_clip = true
 
 [resource]
 script = ExtResource("1_q1ke6")
 relic_id = &"turn1_energy_relic"
-display_name = "Turn 1 Energy Relic"
+display_name = "Boots of Swiftness"
 description = "Free energy at the start of your first turn of each fight: +1 on turn 1"
-icon = SubResource("AtlasTexture_nkkno")
+icon = SubResource("AtlasTexture_5txhx")
 effect = 3
 target_turn = 1

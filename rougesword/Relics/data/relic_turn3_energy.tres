@@ -3,17 +3,18 @@
 [ext_resource type="Texture2D" uid="uid://bpwkfnv3dyh38" path="res://assets/UI/Icons.png" id="1_w2ms4"]
 [ext_resource type="Script" uid="uid://d1hdkgsmkh8pm" path="res://Relics/relic_data.gd" id="1_xvwqw"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_0i65i"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_w2ms4"]
 atlas = ExtResource("1_w2ms4")
-region = Rect2(64, 2048, 32, 32)
+region = Rect2(416, 256, 32, 32)
 filter_clip = true
 
 [resource]
 script = ExtResource("1_xvwqw")
 relic_id = &"turn3_energy_relic"
-display_name = "Turn 3 Energy Relic"
+display_name = "Trinity Chalice"
 description = "3 Free energy at the start of your third turn of each fight: +3 on turn 3"
-icon = SubResource("AtlasTexture_0i65i")
+icon = SubResource("AtlasTexture_w2ms4")
+price = 18
 effect = 3
 amount = 3
 target_turn = 3

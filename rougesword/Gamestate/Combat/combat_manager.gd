@@ -68,6 +68,25 @@ func player_use_skill(skill: SkillData, target: Enemy) -> bool:
 	_after_player_action()
 	return true
 
+## Drinks a potion. Free (no energy, doesn't end the turn) and only on the
+## swordsman's turn. Returns false, and nothing is spent, if it can't be used
+## (wrong turn, or a health potion at full health).
+func player_use_item(item: ItemData) -> bool:
+	if turn != Turn.PLAYER_TURN or item == null or not player.alive:
+		return false
+	match item.type:
+		ItemData.PotionType.HEALTH:
+			if player.health >= player.max_health:
+				return false
+			player.heal(item.health_gain)
+		ItemData.PotionType.BLOCK:
+			player.gain_block(item.block_gain)
+		ItemData.PotionType.ENERGY:
+			player.gain_energy(item.energy_gain)
+		_:
+			return false
+	return true
+
 ## After every attack / skill: win if the wave is dead, otherwise end the turn
 ## automatically once no energy is left (the cheapest action costs 1).
 func _after_player_action() -> void:

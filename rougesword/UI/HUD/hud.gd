@@ -4,6 +4,7 @@ extends CanvasLayer
 @onready var gold: Label = $Gold
 @onready var level: Label = $Level
 @onready var skillpts: Label = $Skillpts
+@onready var inventory: Inventory = $InventoryWindow
 
 ## Placeholder relic icon. Clicking it opens / closes
 ## the box that lists the relics owned this run.

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://btytxxo4rjkpw"]
+
+[ext_resource type="Texture2D" uid="uid://d3sj07qoq7pl5" path="res://assets/UI/Shop/Items/Potion_Regular.tres" id="1_303kj"]
+[ext_resource type="Script" uid="uid://bjmartpa153wh" path="res://UI/HUD/Inventory/Item/item_data.gd" id="1_rhkr7"]
+
+[resource]
+script = ExtResource("1_rhkr7")
+item_name = "Regular Health Potion"
+icon = ExtResource("1_303kj")
+price = 6
+health_gain = 10
+description = "Restores 10 health."
+metadata/_custom_type_script = "uid://bjmartpa153wh"
