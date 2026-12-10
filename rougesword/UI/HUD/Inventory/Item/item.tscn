@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://8gtdljvpbhmy"]
+
+[ext_resource type="Script" uid="uid://d0avhutu41lqp" path="res://UI/HUD/Inventory/Item/item.gd" id="1_o8mec"]
+
+[node name="Item" type="Control" unique_id=684739546]
+layout_mode = 3
+anchor_top = -0.014
+anchor_right = 0.108
+offset_top = 6.7200003
+offset_right = -69.12
+script = ExtResource("1_o8mec")

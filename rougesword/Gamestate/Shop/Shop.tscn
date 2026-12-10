@@ -1,0 +1,166 @@
+[gd_scene format=3 uid="uid://dn7j1wfv4f77w"]
+
+[ext_resource type="Texture2D" uid="uid://b7wu5cqqm4jp0" path="res://assets/UI/Shop/ShopUI/ShopMenu.tres" id="1_8gvc2"]
+[ext_resource type="Script" uid="uid://bwi11k1xjtxyp" path="res://Gamestate/Shop/shop.gd" id="1_gdsx4"]
+[ext_resource type="PackedScene" uid="uid://dx0ig8qd4n8nc" path="res://Gamestate/Shop/SellItem.tscn" id="2_8pnps"]
+[ext_resource type="Script" uid="uid://bjmartpa153wh" path="res://UI/HUD/Inventory/Item/item_data.gd" id="3_ilcgw"]
+[ext_resource type="Resource" uid="uid://doi5x0ksv7yk" path="res://Gamestate/Shop/ShopItem/Potion_Small.tres" id="4_dsbn3"]
+[ext_resource type="Texture2D" uid="uid://wmymv7sp5ji1" path="res://assets/UI/gold.tres" id="4_v1r41"]
+[ext_resource type="Resource" uid="uid://btytxxo4rjkpw" path="res://Gamestate/Shop/ShopItem/Potion_Regular.tres" id="5_pwd54"]
+[ext_resource type="Resource" uid="uid://65avd5d3kbvp" path="res://Gamestate/Shop/ShopItem/Potion_Large.tres" id="6_2ly8g"]
+[ext_resource type="Resource" uid="uid://0mmiqgmchnni" path="res://Gamestate/Shop/ShopItem/Block_Up.tres" id="7_2ly8g"]
+[ext_resource type="Resource" uid="uid://bndxkio5r0mos" path="res://Gamestate/Shop/ShopItem/Energy_Up_Small.tres" id="8_h5ws4"]
+[ext_resource type="Resource" uid="uid://b67gloe17b3ak" path="res://Gamestate/Shop/ShopItem/Energy_Up_Large.tres" id="9_epnur"]
+[ext_resource type="PackedScene" uid="uid://r6limm6puout" path="res://UI/HUD/Inventory/inventory.tscn" id="12_h5ws4"]
+
+[node name="Shop" type="Control" unique_id=225521257 node_paths=PackedStringArray("potion_container", "relic_container", "exit_button", "reroll_button")]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_gdsx4")
+sell_item = ExtResource("2_8pnps")
+potion_container = NodePath("PotionRow")
+relic_container = NodePath("RelicRow")
+potion_pool = Array[ExtResource("3_ilcgw")]([ExtResource("4_dsbn3"), ExtResource("5_pwd54"), ExtResource("6_2ly8g"), ExtResource("7_2ly8g"), ExtResource("8_h5ws4"), ExtResource("9_epnur")])
+exit_button = NodePath("Button")
+reroll_button = NodePath("RerollButton")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1225947861]
+layout_mode = 0
+offset_left = 1.0
+offset_top = -4.0
+offset_right = 640.0
+offset_bottom = 479.0
+texture = ExtResource("1_8gvc2")
+
+[node name="PotionsLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 20.0
+offset_right = 200.0
+offset_bottom = 46.0
+theme_override_colors/font_color = Color(0.53913665, 0.35059208, 0.11668972, 1)
+theme_override_font_sizes/font_size = 20
+text = "Potions"
+
+[node name="PotionRow" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 52.0
+offset_right = 330.0
+offset_bottom = 112.0
+theme_override_constants/separation = 50
+
+[node name="RelicsLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 152.0
+offset_right = 200.0
+offset_bottom = 178.0
+theme_override_colors/font_color = Color(0.53913665, 0.35059208, 0.11668972, 1)
+theme_override_font_sizes/font_size = 20
+text = "Relics"
+
+[node name="RelicRow" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 184.0
+offset_right = 330.0
+offset_bottom = 244.0
+theme_override_constants/separation = 50
+
+[node name="ItemsLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 276.0
+offset_right = 130.0
+offset_bottom = 299.0
+theme_override_colors/font_color = Color(0.53913665, 0.35059208, 0.11668972, 1)
+text = "Your items"
+
+[node name="ItemsHint" type="Label" parent="."]
+layout_mode = 0
+offset_left = 150.0
+offset_top = 308.0
+offset_right = 420.0
+offset_bottom = 360.0
+theme_override_colors/font_color = Color(0.46968234, 0.31232774, 0.0025161793, 1)
+theme_override_font_sizes/font_size = 14
+text = "Click an item to use or discard it. Health potions can be drunk here."
+autowrap_mode = 2
+
+[node name="Notice" type="Label" parent="."]
+layout_mode = 0
+offset_left = 90.0
+offset_top = 392.0
+offset_right = 420.0
+offset_bottom = 460.0
+theme_override_colors/font_color = Color(0.6, 0.1, 0.1, 1)
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="SHOP" type="Label" parent="." unique_id=288677921]
+layout_mode = 0
+offset_left = 442.0
+offset_top = 4.0
+offset_right = 745.0
+offset_bottom = 114.0
+theme_override_colors/font_color = Color(0.53913665, 0.35059208, 0.11668972, 1)
+theme_override_font_sizes/font_size = 52
+text = "SHOP"
+
+[node name="gold_icon" type="TextureRect" parent="." unique_id=230405795]
+layout_mode = 0
+offset_left = 489.0
+offset_top = 422.0
+offset_right = 529.0
+offset_bottom = 462.0
+texture = ExtResource("4_v1r41")
+
+[node name="player_gold" type="Label" parent="gold_icon" unique_id=2060592972]
+layout_mode = 0
+offset_left = 47.0
+offset_top = 10.0
+offset_right = 87.0
+offset_bottom = 33.0
+theme_override_colors/font_color = Color(0.46968234, 0.31232774, 0.0025161793, 1)
+theme_override_font_sizes/font_size = 20
+
+[node name="DescriptionPanel" type="PanelContainer" parent="." unique_id=758037720]
+layout_mode = 0
+offset_left = 420.0
+offset_top = 70.0
+offset_right = 612.0
+offset_bottom = 140.0
+
+[node name="Label" type="Label" parent="DescriptionPanel" unique_id=1265598987]
+clip_contents = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 2
+max_lines_visible = 10
+
+[node name="Button" type="Button" parent="." unique_id=178822342]
+layout_mode = 0
+offset_left = 489.0
+offset_top = 349.0
+offset_right = 596.0
+offset_bottom = 392.0
+text = "Go Onward"
+
+[node name="RerollButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 489.0
+offset_top = 296.0
+offset_right = 596.0
+offset_bottom = 339.0
+tooltip_text = "Rerolls every potion and relic on offer."
+text = "Reroll (3G)"
+
+[node name="InventoryWindow" parent="." unique_id=438511456 instance=ExtResource("12_h5ws4")]
+z_index = 1
+layout_mode = 0
+offset_left = 32.0
+offset_top = 300.0
+offset_right = 78.0
+offset_bottom = 460.0

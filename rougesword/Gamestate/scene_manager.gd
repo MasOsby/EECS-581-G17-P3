@@ -9,6 +9,7 @@ const SCENES := {
 	GameState.State.VICTORY: "res://Gamestate/Victory/VictoryScreen.tscn",
 	GameState.State.DEATH: "res://Gamestate/Death/DeathScreen.tscn",
 	GameState.State.SKILLS: "res://UI/Skills/SkillTree.tscn",
+	GameState.State.SHOP: "res://Gamestate/Shop/Shop.tscn",
 	GameState.State.REST: "res://Gamestate/Rest/rest.tscn"
 }
 

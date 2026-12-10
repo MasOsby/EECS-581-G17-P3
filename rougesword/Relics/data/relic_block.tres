@@ -11,8 +11,9 @@ filter_clip = true
 [resource]
 script = ExtResource("1_relic")
 relic_id = &"block_relic"
-display_name = "Block Relic"
+display_name = "Shield of the Mountain"
 description = "+2 block every time you block."
 icon = SubResource("AtlasTexture_xotbi")
+price = 18
 effect = 1
 amount = 2

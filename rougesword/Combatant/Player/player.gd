@@ -36,9 +36,9 @@ var unlocked_skills: Array[SkillData] = []
 # skill_id -> turns left before the skill can be used again
 var _cooldowns: Dictionary = {}
 
-## Energy left this turn. Refilled at the start of every turn 
-## (never carried over). Can exceed max_energy on 
-## turns where a relic grants free energy.
+## Energy left this turn. Refilled at the start of every turn (never carried
+## over, not even between fights). Can exceed max_energy on turns where a
+## relic grants free energy.
 var energy: int = BASE_MAX_ENERGY
 
 ## Base maximum plus any max-energy relics.
@@ -47,16 +47,6 @@ var max_energy: int:
 		return BASE_MAX_ENERGY + GameState.relic_total(RelicData.Effect.MAX_ENERGY)
 
 var _known_max_energy: int = BASE_MAX_ENERGY
-
-#Prototype for skill tracking (?)
-#Track available skills
-#var unlocked_skills: Dictionary = {}
-#
-#func unlock_skill(skill: SkillData) -> void:
-	#unlocked_skills[skill.skill_id] = skill
-#
-#func is_unlocked(skill_id: StringName) -> bool:
-	#return unlocked_skills.has(skill_id)
 	
 #XP Gain functions
 func gain_xp(amount: int) -> void:
@@ -105,6 +95,15 @@ func can_afford(cost: int) -> bool:
 func spend_energy(cost: int) -> void:
 	energy = maxi(0, energy - cost)
 	energy_changed.emit(energy, max_energy)
+
+## Energy from a potion. Not capped at max energy (relics can already push it
+## past the maximum for a turn). Returns the amount gained.
+func gain_energy(amount: int) -> int:
+	if not alive or amount <= 0:
+		return 0
+	energy += amount
+	energy_changed.emit(energy, max_energy)
+	return amount
 
 ## Start of the swordsman's turn (`turn_number` counts from 1 each fight):
 ## energy refills to the maximum plus any free turn-energy from relics, and

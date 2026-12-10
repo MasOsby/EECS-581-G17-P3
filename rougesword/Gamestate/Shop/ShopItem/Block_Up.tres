@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://0mmiqgmchnni"]
+
+[ext_resource type="Texture2D" uid="uid://b8wtv33esauek" path="res://assets/UI/Shop/Items/Block_Up.tres" id="1_gjlii"]
+[ext_resource type="Script" uid="uid://bjmartpa153wh" path="res://UI/HUD/Inventory/Item/item_data.gd" id="1_lpfl2"]
+
+[resource]
+script = ExtResource("1_lpfl2")
+item_name = "Block Potion"
+icon = ExtResource("1_gjlii")
+price = 4
+type = 1
+block_gain = 5
+description = "Gain 5 block."
+metadata/_custom_type_script = "uid://bjmartpa153wh"

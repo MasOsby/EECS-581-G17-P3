@@ -9,11 +9,13 @@ enum Effect {
 	ATTACK_DAMAGE,    ## + flat damage on the swordsman's basic attack and skill hits (not statuses, not parry)
 	BLOCK,            ## + block whenever the swordsman gains block from a skill
 	MAX_ENERGY,       ## + maximum energy
-	TURN_ENERGY,      ## free energy on the first `turns` turns of a fight: turn x gives x * amount
+	TURN_ENERGY,      ## + `amount` free energy on exactly turn `target_turn` of each fight
 	STATUS_DURATION,  ## + stacks on every status the swordsman's skills apply
+	REROLL_DISCOUNT,  ## shop rerolls cost `amount` less gold (never below 0)
+	FREE_REROLL,      ## `amount` free shop rerolls every shop visit
 }
 
-## Every relic that exists. The debug panel and (later) the shop read this.
+## Every relic that exists. The shop and the debug panel read this.
 const PATHS: Array[String] = [
 	"res://Relics/data/relic_sword.tres",
 	"res://Relics/data/relic_block.tres",
@@ -21,12 +23,15 @@ const PATHS: Array[String] = [
 	"res://Relics/data/relic_turn1_energy.tres",
 	"res://Relics/data/relic_turn3_energy.tres",
 	"res://Relics/data/relic_status.tres",
+	"res://Relics/data/relic_reroll_discount.tres",
+	"res://Relics/data/relic_free_reroll.tres",
 ]
 
 @export var relic_id: StringName = &""
 @export var display_name: String = "Relic"
 @export_multiline var description: String = ""
-@export var icon: Texture2D   # none yet: the UI draws a placeholder letter
+@export var icon: Texture2D   # none: the UI draws a placeholder letter
+@export var price: int = 15     # gold cost in the shop
 
 @export_group("Effect")
 @export var effect: Effect = Effect.ATTACK_DAMAGE

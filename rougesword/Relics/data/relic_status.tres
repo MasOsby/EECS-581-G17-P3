@@ -1,17 +1,20 @@
 [gd_resource type="Resource" script_class="RelicData" format=3 uid="uid://cvpaitbesti6q"]
 
-[ext_resource type="Texture2D" uid="uid://bpwkfnv3dyh38" path="res://assets/UI/Icons.png" id="1_hdr4q"]
 [ext_resource type="Script" uid="uid://d1hdkgsmkh8pm" path="res://Relics/relic_data.gd" id="1_relic"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_kjnwu"]
-atlas = ExtResource("1_hdr4q")
-region = Rect2(448, 192, 32, 32)
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_b37qn"]
+load_path = "res://.godot/imported/Icons.png-880e21a384f7af6cf0e0cf16bbe0b052.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hdr4q"]
+atlas = SubResource("CompressedTexture2D_b37qn")
+region = Rect2(32, 1440, 32, 32)
 filter_clip = true
 
 [resource]
 script = ExtResource("1_relic")
 relic_id = &"status_relic"
-display_name = "Status Relic"
+display_name = "Witch's Blade"
 description = "Skills that inflict a status apply +1 stack of it (longer, and stronger for damaging statuses)."
-icon = SubResource("AtlasTexture_kjnwu")
+icon = SubResource("AtlasTexture_hdr4q")
+price = 20
 effect = 4
