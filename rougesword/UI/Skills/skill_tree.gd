@@ -16,6 +16,7 @@ func _ready() -> void:
 	for part in ["Gold", "Icon_Gold", "Skillpts", "Icon_Skillpts"]:
 		hud.get_node(part).position.y += 390
 	hud.get_node("RelicButton").position = Vector2(554, 356)
+	hud.get_node("CompendiumButton").position = Vector2(524, 356)
 	GameState.skill_points_changed.connect(_on_skill_points_changed)
 
 	_message = Label.new()

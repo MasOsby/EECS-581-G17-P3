@@ -59,6 +59,7 @@ func _ready() -> void:
 	_roll_stock()
 	_on_gold_changed(GameState.player_gold)
 	_show_idle_prompt()
+	CompendiumButton.attach(self, Vector2(606, 440))   # bottom-right corner, free of the gold readout
 
 # Stock
 

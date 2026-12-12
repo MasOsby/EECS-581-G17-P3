@@ -16,6 +16,7 @@ var _debug_buttons: Dictionary = {}   # relic_id -> Button (testing aid, see Gam
 
 func _ready() -> void:
 	_build_relic_ui()
+	CompendiumButton.attach(self, Vector2(473, 6))   # just left of the relic button
 	GameState.relics_changed.connect(_refresh_relics)
 	_refresh_relics()
 

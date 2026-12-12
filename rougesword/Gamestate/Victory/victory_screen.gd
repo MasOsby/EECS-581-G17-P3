@@ -44,3 +44,5 @@ func _ready() -> void:
 	skill_tree.custom_minimum_size = Vector2(180, 40)
 	skill_tree.pressed.connect(func(): GameState.change_state(GameState.State.SKILLS))
 	box.add_child(skill_tree)
+
+	CompendiumButton.attach(self, Vector2(606, 446))

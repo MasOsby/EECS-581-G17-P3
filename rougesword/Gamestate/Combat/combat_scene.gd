@@ -177,7 +177,7 @@ func _build_action_menu() -> void:
 	grid.add_theme_constant_override("v_separation", 4)
 	_menu.add_child(grid)
 
-	_attack_button = _make_action_button("Basic attack (1)")
+	_attack_button = _make_action_button("Basic attack")
 	_attack_button.pressed.connect(_on_attack_pressed)
 	grid.add_child(_attack_button)
 
@@ -465,9 +465,9 @@ func _play_attack(sprite: AnimatedSprite2D, animation: StringName = &"Attack") -
 		var frames := sprite.sprite_frames.get_frame_count(animation)
 		var fps := maxf(sprite.sprite_frames.get_animation_speed(animation), 1.0)
 		sprite.play(animation)
-		await get_tree().create_timer(frames / fps).timeout
+		await get_tree().create_timer(frames / fps, false).timeout
 	else:
-		await get_tree().create_timer(0.45).timeout
+		await get_tree().create_timer(0.45, false).timeout
 	if sprite.sprite_frames != null and sprite.sprite_frames.has_animation("Idle"):
 		sprite.play("Idle")
 
@@ -544,7 +544,7 @@ func _take_player_action(animation: StringName, action: Callable) -> void:
 func _run_enemy_phase() -> void:
 	if _manager.turn != CombatManager.Turn.ENEMY_TURN:
 		return
-	await get_tree().create_timer(0.35).timeout
+	await get_tree().create_timer(0.35, false).timeout
 	for slot in _slots:
 		var enemy: Enemy = slot["enemy"]
 		if not enemy.alive:
@@ -556,7 +556,7 @@ func _run_enemy_phase() -> void:
 		_manager.enemy_end_turn(enemy)   # its statuses tick (may kill it)
 		if _manager.turn == CombatManager.Turn.FINISHED:
 			return
-		await get_tree().create_timer(0.2).timeout
+		await get_tree().create_timer(0.2, false).timeout
 	_manager.end_enemy_round()
 	if _manager.turn == CombatManager.Turn.PLAYER_TURN:
 		_menu.visible = true
@@ -567,10 +567,10 @@ func _on_combat_finished(player_won: bool) -> void:
 	if player_won:
 		# Enemies fade out as they die (see _on_enemy_health_changed).
 		_award_rewards()
-		await get_tree().create_timer(2).timeout   # let the XP bar settle
+		await get_tree().create_timer(2, false).timeout   # let the XP bar settle
 	else:
 		create_tween().tween_property(_player_sprite, "modulate:a", 0.0, 0.6)
-	await get_tree().create_timer(0.9).timeout
+	await get_tree().create_timer(0.9, false).timeout
 	var tween := create_tween()
 	tween.tween_property(_fade, "color:a", 1.0, 0.4)
 	await tween.finished
