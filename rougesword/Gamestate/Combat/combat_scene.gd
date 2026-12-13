@@ -19,6 +19,15 @@ const PLAYER_SCALE := Vector2(2.5, 2.5)
 const BAR_SCALE := 1.1
 const BAR_WIDTH := 84.0 * BAR_SCALE   # texture is 84 px wide at scale 1
 
+# Action menu layout (bottom strip of the 640x480 screen)
+const MENU_POSITION := Vector2(14, 368)
+const MENU_COLUMNS := 3
+const MENU_VISIBLE_ROWS := 3          # more rows than this scroll
+const MENU_GAP := 4
+const ACTION_BUTTON_SIZE := Vector2(158, 30)
+const END_TURN_WIDTH := 104.0
+const SCROLLBAR_WIDTH := 12.0
+
 var _manager := CombatManager.new()
 var _player: Player
 var _player_sprite: AnimatedSprite2D
@@ -40,6 +49,7 @@ var _fade: ColorRect
 var _slots: Array[Dictionary] = []
 var _selected: int = 0
 var _floor_label: Label
+var _last_block: int = 0
 
 func _ready() -> void:
 	var encounter := GameState.current_encounter()
@@ -170,12 +180,24 @@ func _build_scene(encounter: EncounterData) -> void:
 ## cooldown are disabled and show the turns remaining.
 func _build_action_menu() -> void:
 	_menu = PanelContainer.new()
-	_menu.position = Vector2(20, 374)
+	_menu.position = MENU_POSITION
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	_menu.add_child(row)
+
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	var grid_width := MENU_COLUMNS * ACTION_BUTTON_SIZE.x + (MENU_COLUMNS - 1) * MENU_GAP
+	var visible_height := MENU_VISIBLE_ROWS * ACTION_BUTTON_SIZE.y + (MENU_VISIBLE_ROWS - 1) * MENU_GAP
+	# Room for the scrollbar is always reserved, so the menu never changes width.
+	scroll.custom_minimum_size = Vector2(grid_width + SCROLLBAR_WIDTH, visible_height)
+	row.add_child(scroll)
+
 	var grid := GridContainer.new()
-	grid.columns = 3
-	grid.add_theme_constant_override("h_separation", 4)
-	grid.add_theme_constant_override("v_separation", 4)
-	_menu.add_child(grid)
+	grid.columns = MENU_COLUMNS
+	grid.add_theme_constant_override("h_separation", MENU_GAP)
+	grid.add_theme_constant_override("v_separation", MENU_GAP)
+	scroll.add_child(grid)
 
 	_attack_button = _make_action_button("Basic attack")
 	_attack_button.pressed.connect(_on_attack_pressed)
@@ -188,17 +210,23 @@ func _build_action_menu() -> void:
 		button.pressed.connect(_on_skill_pressed.bind(skill))
 		grid.add_child(button)
 		_skill_buttons[skill.skill_id] = button
+		
 	_end_turn_button = _make_action_button("End turn")
+	_end_turn_button.custom_minimum_size = Vector2(END_TURN_WIDTH, ACTION_BUTTON_SIZE.y)
+	_end_turn_button.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	_end_turn_button.pressed.connect(_on_end_turn_pressed)
-	grid.add_child(_end_turn_button)
+	row.add_child(_end_turn_button)
 	add_child(_menu)
 	_refresh_skill_buttons()
 
 func _make_action_button(text: String) -> Button:
 	var button := Button.new()
 	button.text = text
-	button.custom_minimum_size = Vector2(190, 34)
-	button.add_theme_constant_override("icon_max_width", 22)
+	button.custom_minimum_size = ACTION_BUTTON_SIZE
+	button.clip_text = true   # long names (and "(CD 2)") are trimmed instead of widening the button
+	button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	button.add_theme_font_size_override("font_size", 13)
+	button.add_theme_constant_override("icon_max_width", 18)
 	return button
 
 func _refresh_skill_buttons() -> void:
@@ -392,11 +420,17 @@ func _update_turn_label() -> void:
 	_turn_label.text = "Turn %d - %s" % [_manager.turn_indicator, who]
 
 func _on_player_health_changed(current: int, maximum: int) -> void:
+	if current < _player_bar.value: AudioManager.play_sfx(&"hit", 0.08)
 	_update_bar(_player_bar, _player_hp_label, current, maximum, "HP")
 	GameState.player_health = current
 
 func _on_player_block_changed(current: int) -> void:
 	_player_block_label.text = "Block %d" % current
+	if current > _last_block:
+		AudioManager.play_sfx(&"block")
+	elif current < _last_block and _manager.turn == CombatManager.Turn.ENEMY_TURN:
+		AudioManager.play_sfx(&"block_hit", 0.05)   # an enemy attack was absorbed
+	_last_block = current
 
 func _on_player_xp_changed(current: int, maximum: int) -> void:
 	_update_bar(_player_xp, _player_xp_label, current, maximum, "XP")
@@ -404,6 +438,8 @@ func _on_player_xp_changed(current: int, maximum: int) -> void:
 
 func _on_enemy_health_changed(current: int, maximum: int, index: int) -> void:
 	var slot := _slots[index]
+	if current < slot["bar"].value:
+		AudioManager.play_sfx(&"hit", 0.08)
 	_update_bar(slot["bar"], slot["hp_label"], current, maximum, "HP")
 	if current == 0:
 		_fade_enemy(index)
@@ -459,6 +495,7 @@ func _on_turn_changed(_turn: CombatManager.Turn) -> void:
 	_refresh_skill_buttons()
 
 func _play_attack(sprite: AnimatedSprite2D, animation: StringName = &"Attack") -> void:
+	AudioManager.play_sfx(&"attack_player" if sprite == _player_sprite else &"attack_enemy", 0.08)
 	if sprite.sprite_frames != null and not sprite.sprite_frames.has_animation(animation):
 		animation = &"Attack"
 	if sprite.sprite_frames != null and sprite.sprite_frames.has_animation(animation):
