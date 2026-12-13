@@ -12,6 +12,7 @@ extends Resource
 @export var flip_h: bool = false
 @export var difficulty_cost: float = 1.0
 @export var hover_height: float = 0.0   # pixels above the ground line, for enemies that float like bat
+@export var attack_offset_y: float = 0.0   # unscaled pixels; negative moves the sprite up
 
 #Init enemy drops
 @export var gold_reward: int = 1

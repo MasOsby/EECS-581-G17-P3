@@ -15,3 +15,4 @@ flip_h = false
 gold_reward = 0
 xp_reward = 0
 hover_height = -10.0
+attack_offset_y = -48.0
