@@ -393,7 +393,7 @@ func _select_first_living() -> void:
 	_refresh_selection()
 
 func _refresh_selection() -> void:
-	for i in _slots.size():
+	for i in _slots.size():	
 		var slot := _slots[i]
 		var enemy: Enemy = slot["enemy"]
 		var data: EnemyData = slot["data"]
@@ -403,7 +403,7 @@ func _refresh_selection() -> void:
 		if not enemy.alive:
 			sprite.modulate = Color(data.tint.r, data.tint.g, data.tint.b, alpha)
 			name_label.modulate = Color(0.6, 0.6, 0.6)
-		elif i == _selected:
+		elif i == _selected and _slots.size()>1:
 			sprite.modulate = Color(data.tint.r * 1.15, data.tint.g * 1.15, data.tint.b * 0.85, alpha)
 			name_label.modulate = Color(1.0, 0.92, 0.45)
 		else:
@@ -487,7 +487,7 @@ func _on_combat_finished(player_won: bool) -> void:
 	if player_won:
 		# Enemies fade out as they die (see _on_enemy_health_changed).
 		_award_rewards()
-		await get_tree().create_timer(2).timeout   # let the XP bar settle
+		await get_tree().create_timer(1).timeout   # let the XP bar settle
 	else:
 		create_tween().tween_property(_player_sprite, "modulate:a", 0.0, 0.6)
 	await get_tree().create_timer(0.9).timeout
@@ -495,6 +495,8 @@ func _on_combat_finished(player_won: bool) -> void:
 	tween.tween_property(_fade, "color:a", 1.0, 0.4)
 	await tween.finished
 	if player_won:
+		if GameState.map.nodes[GameState.current_node].type == "boss":
+			GameState.run_complete = true
 		GameState.change_state(GameState.State.VICTORY)
 	else:
 		GameState.change_state(GameState.State.DEATH)

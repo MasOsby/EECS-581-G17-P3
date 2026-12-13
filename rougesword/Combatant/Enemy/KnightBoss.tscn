@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://cknightbossscene1"]
+
+[ext_resource type="Texture2D" path="res://assets/Enemies/KnightBoss/KnightBoss-attack0.png" id="atk0"]
+[ext_resource type="Texture2D" path="res://assets/Enemies/KnightBoss/KnightBoss-attack1.png" id="atk1"]
+[ext_resource type="Texture2D" path="res://assets/Enemies/KnightBoss/KnightBoss-attack2.png" id="atk2"]
+[ext_resource type="Texture2D" path="res://assets/Enemies/KnightBoss/KnightBoss-attack3.png" id="atk3"]
+[ext_resource type="Texture2D" path="res://assets/Enemies/KnightBoss/KnightBoss-attack4.png" id="atk4"]
+[ext_resource type="Texture2D" path="res://assets/Enemies/KnightBoss/KnightBoss-attack5.png" id="atk5"]
+[ext_resource type="Texture2D" path="res://assets/Enemies/KnightBoss/KnightBoss-attack6.png" id="atk6"]
+[ext_resource type="Texture2D" path="res://assets/Enemies/KnightBoss/KnightBoss-idle0.png" id="idle0"]
+[ext_resource type="Texture2D" path="res://assets/Enemies/KnightBoss/KnightBoss-idle1.png" id="idle1"]
+[ext_resource type="Texture2D" path="res://assets/Enemies/KnightBoss/KnightBoss-idle2.png" id="idle2"]
+[ext_resource type="Texture2D" path="res://assets/Enemies/KnightBoss/KnightBoss-idle3.png" id="idle3"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_knightboss"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("atk0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("atk1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("atk2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("atk3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("atk4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("atk5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("atk6")
+}],
+"loop": false,
+"name": &"Attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("idle0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle3")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 6.0
+}]
+
+[node name="KnightBoss" type="Node2D"]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="."]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D"]
+position = Vector2(0, 0)
+scale = Vector2(1, 1)
+sprite_frames = SubResource("SpriteFrames_knightboss")
+animation = &"Idle"
