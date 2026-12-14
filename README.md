@@ -5,6 +5,9 @@
 - [Godot Engine](https://godotengine.org) (web export)
 - Hosted on [Vercel](https://vercel.com)
 
+## Demo Video
+- [Youtube Link](https://www.youtube.com/watch?v=3YKke7tg89E)
+
 [Requirements Spreadsheet](https://docs.google.com/spreadsheets/d/1djvF5T8C9_54MwTrD96OvvQpbhgG5oL3Ij3IR-dqh_4/edit?usp=sharing)
 
 Accreditation:
