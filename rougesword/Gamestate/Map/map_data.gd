@@ -13,7 +13,7 @@ const JITTER_Y := 14.0
 const TYPE_WEIGHTS := {"fight": 60, "shop": 25, "rest": 15}
 
 # Can switch to test an encounter. Uncomment exactly one.
-#const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_bat.tres"
+const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_bat.tres"
 #const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/two_bat.tres"
 #const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_brute.tres"
 #const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_archer.tres"
@@ -27,7 +27,7 @@ const TYPE_WEIGHTS := {"fight": 60, "shop": 25, "rest": 15}
 #const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_brute_one_archer_one_bat.tres"
 #const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_brute_two_archer.tres"
 #const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/three_brute.tres"
-const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_bat.tres"
+#const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_bat.tres"
 #const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_knight.tres"
 #const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_knight_one_bat.tres"
 #const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_knight_one_archer.tres"
@@ -38,6 +38,7 @@ const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_bat.tres"
 #const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_knight_two_archer.tres"
 #const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_knight_one_brute_one_archer.tres"
 #const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/one_knight_two_brute.tres"
+#const FIRST_ENCOUNTER := "res://Combatant/Enemy/encounters/knight_boss.tres"
 
 
 ## Encounters now use an attached difficulty value present in the encounter's .tres file
@@ -70,6 +71,8 @@ const KNIGHT_ENCOUNTER_PATHS := [
 	#"res://Combatant/Enemy/encounters/one_knight_one_brute_one_archer.tres",
 	#"res://Combatant/Enemy/encounters/one_knight_two_brute.tres",
 ]
+
+const BOSS_ENCOUNTER := "res://Combatant/Enemy/encounters/knight_boss.tres"
 
 ##Encounters are selected by tier vs difficulty within a range
 const TARGET_START := 1.0   # target difficulty at tier 1
@@ -367,6 +370,8 @@ func _assign_encounters() -> void:
 				n.encounter_path = KNIGHT_ENCOUNTER_PATHS[_rng.randi_range(0, KNIGHT_ENCOUNTER_PATHS.size() - 1)]
 			else:
 				n.encounter_path = _roll_encounter(n.tier)
+		elif n.type == "boss":
+			n.encounter_path = BOSS_ENCOUNTER
 
 func _roll_encounter(tier: int) -> String:
 	var target := _target_difficulty(tier)

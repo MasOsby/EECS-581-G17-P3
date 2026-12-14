@@ -305,6 +305,7 @@ func _make_enemy_slot(index: int, data: EnemyData, enemy: Enemy, x: float) -> Di
 	add_child(root)
 	var sprite: AnimatedSprite2D = root.get_node("CharacterBody2D/AnimatedSprite2D")
 	sprite.scale = data.sprite_scale
+	sprite.set_meta("attack_offset_y", data.attack_offset_y)
 	sprite.flip_h = data.flip_h
 	sprite.modulate = data.tint
 	sprite.play("Idle")
@@ -473,7 +474,7 @@ func _select_first_living() -> void:
 	_refresh_selection()
 
 func _refresh_selection() -> void:
-	for i in _slots.size():
+	for i in _slots.size():	
 		var slot := _slots[i]
 		var enemy: Enemy = slot["enemy"]
 		var data: EnemyData = slot["data"]
@@ -483,8 +484,8 @@ func _refresh_selection() -> void:
 		if not enemy.alive:
 			sprite.modulate = Color(data.tint.r, data.tint.g, data.tint.b, alpha)
 			name_label.modulate = Color(0.6, 0.6, 0.6)
-		elif i == _selected:
-			sprite.modulate = Color(data.tint.r * 1.15, data.tint.g * 1.15, data.tint.b * 0.85, alpha)
+		elif i == _selected and _slots.size()>1:
+			sprite.modulate = Color(data.tint.r * 1.08, data.tint.g * 1.08, data.tint.b * 0.85, alpha)
 			name_label.modulate = Color(1.0, 0.92, 0.45)
 		else:
 			sprite.modulate = Color(data.tint.r, data.tint.g, data.tint.b, alpha)
@@ -495,16 +496,19 @@ func _on_turn_changed(_turn: CombatManager.Turn) -> void:
 	_refresh_skill_buttons()
 
 func _play_attack(sprite: AnimatedSprite2D, animation: StringName = &"Attack") -> void:
+	var shift: float = sprite.get_meta("attack_offset_y", 0.0)
 	AudioManager.play_sfx(&"attack_player" if sprite == _player_sprite else &"attack_enemy", 0.08)
 	if sprite.sprite_frames != null and not sprite.sprite_frames.has_animation(animation):
 		animation = &"Attack"
 	if sprite.sprite_frames != null and sprite.sprite_frames.has_animation(animation):
 		var frames := sprite.sprite_frames.get_frame_count(animation)
 		var fps := maxf(sprite.sprite_frames.get_animation_speed(animation), 1.0)
+		sprite.offset.y = shift          # <-- add: apply the shift
 		sprite.play(animation)
 		await get_tree().create_timer(frames / fps, false).timeout
 	else:
 		await get_tree().create_timer(0.45, false).timeout
+	sprite.offset.y = 0.0                # <-- add: reset after the attack
 	if sprite.sprite_frames != null and sprite.sprite_frames.has_animation("Idle"):
 		sprite.play("Idle")
 
@@ -612,6 +616,8 @@ func _on_combat_finished(player_won: bool) -> void:
 	tween.tween_property(_fade, "color:a", 1.0, 0.4)
 	await tween.finished
 	if player_won:
+		if GameState.map.nodes[GameState.current_node].type == "boss":
+			GameState.run_complete = true
 		GameState.change_state(GameState.State.VICTORY)
 	else:
 		GameState.change_state(GameState.State.DEATH)

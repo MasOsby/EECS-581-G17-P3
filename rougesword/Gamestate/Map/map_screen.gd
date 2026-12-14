@@ -240,13 +240,10 @@ func _on_node_pressed(id: int) -> void:
 func _arrive(id: int) -> void:
 	GameState.arrive_at(id)
 	match _map.nodes[id].type:
-		"fight":
+		"fight", "boss":
 			GameState.change_state(GameState.State.COMBAT)
 		"rest":
 			GameState.change_state(GameState.State.REST)
-		"boss":
-			GameState.run_complete = true
-			GameState.change_state(GameState.State.VICTORY)
 		"shop":
 			GameState.change_state(GameState.State.SHOP)
 		_:
