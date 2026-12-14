@@ -2,43 +2,68 @@ class_name Intent
 extends RefCounted
 ## What an enemy has decided to do on its next turn. Planned at the end of the
 ## previous round so the player can see it, then executed when the enemy acts.
-## Today the only kind is ATTACK; new kinds (block, buff...) go in the enum and
-## in execute() / text().
 
-enum Kind { ATTACK }
+enum Kind { ATTACK, HEAVY_ATTACK, MULTI_ATTACK }
 
 var kind: Kind = Kind.ATTACK
-var damage_multiplier: float = 1.0   # of the enemy's base damage
-var status_id: StringName = &""      # optional status the attack inflicts on its target
+var damage_multiplier: float = 1.0
+var hit_count: int = 1
+var status_id: StringName = &""
 var status_stacks: int = 0
 
 static func attack(multiplier: float = 1.0, inflicts: StringName = &"", stacks: int = 0) -> Intent:
+	return _make(Kind.ATTACK, multiplier, 1, inflicts, stacks)
+
+static func heavy_attack(multiplier: float = 1.75) -> Intent:
+	return _make(Kind.HEAVY_ATTACK, multiplier, 1)
+
+static func multi_attack(hits: int = 2, multiplier: float = 0.6) -> Intent:
+	return _make(Kind.MULTI_ATTACK, multiplier, hits)
+
+static func _make(action_kind: Kind, multiplier: float, hits: int, inflicts: StringName = &"", stacks: int = 0) -> Intent:
 	var intent := Intent.new()
-	intent.kind = Kind.ATTACK
+	intent.kind = action_kind
 	intent.damage_multiplier = multiplier
+	intent.hit_count = maxi(1, hits)
 	intent.status_id = inflicts
 	intent.status_stacks = stacks
 	return intent
 
-## Damage this intent would deal if `user` acted right now (drowsy included),
-## so the number on screen is what actually lands.
+## Damage dealt by each hit (drowsy included).
 func damage_for(user: Combatant) -> int:
 	return floori(user.base_damage * damage_multiplier * user.damage_factor())
 
-func execute(user: Combatant, target: Combatant) -> void:
-	match kind:
-		Kind.ATTACK:
-			target.receive_attack(user, damage_for(user), status_id, status_stacks)
+## Resolves one hit. The combat scene calls this once per animated swing.
+func execute_hit(user: Combatant, target: Combatant) -> void:
+	if not user.alive or not target.alive:
+		return
+	target.receive_attack(user, damage_for(user), status_id, status_stacks)
 
-## Short text for the overhead display, e.g. "Attack 2" or "Attack 2 + Fire 3".
+## Resolves the complete intent immediately (useful outside the animated combat loop).
+func execute(user: Combatant, target: Combatant) -> void:
+	for hit in hit_count:
+		if not target.alive or not user.alive:
+			break
+		execute_hit(user, target)
+
 func text(user: Combatant) -> String:
+	var damage := damage_for(user)
+	var out := ""
 	match kind:
 		Kind.ATTACK:
-			var out := "Attack %d" % damage_for(user)
-			if status_id != &"" and status_stacks > 0:
-				out += " + %s %d" % [Status.display_name(status_id), status_stacks]
-			return out
-	return "?"
+			out = "Attack %d" % damage
+		Kind.HEAVY_ATTACK:
+			out = "Heavy %d" % damage
+		Kind.MULTI_ATTACK:
+			out = "Flurry %d x %d" % [hit_count, damage]
+	if status_id != &"" and status_stacks > 0:
+		out += " + %s %d" % [Status.display_name(status_id), status_stacks]
+	return out
 
 func color() -> Color:
+	match kind:
+		Kind.HEAVY_ATTACK:
+			return Color(1.0, 0.25, 0.2)
+		Kind.MULTI_ATTACK:
+			return Color(1.0, 0.7, 0.25)
 	return Color(1.0, 0.45, 0.4)

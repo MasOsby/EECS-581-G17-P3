@@ -56,7 +56,7 @@ func _ready() -> void:
 	_player = Player.new()
 	var wave: Array[Enemy] = []
 	for data in encounter.enemies:
-		wave.append(Enemy.new(data))
+		wave.append(BossEnemy.new(data) if data.is_boss else Enemy.new(data))
 	add_child(_manager)
 	_manager.setup(_player, wave)
 	_manager.turn_changed.connect(_on_turn_changed)
@@ -305,7 +305,6 @@ func _make_enemy_slot(index: int, data: EnemyData, enemy: Enemy, x: float) -> Di
 	add_child(root)
 	var sprite: AnimatedSprite2D = root.get_node("CharacterBody2D/AnimatedSprite2D")
 	sprite.scale = data.sprite_scale
-	sprite.set_meta("attack_offset_y", data.attack_offset_y)
 	sprite.flip_h = data.flip_h
 	sprite.modulate = data.tint
 	sprite.play("Idle")
@@ -474,7 +473,7 @@ func _select_first_living() -> void:
 	_refresh_selection()
 
 func _refresh_selection() -> void:
-	for i in _slots.size():	
+	for i in _slots.size():
 		var slot := _slots[i]
 		var enemy: Enemy = slot["enemy"]
 		var data: EnemyData = slot["data"]
@@ -484,8 +483,8 @@ func _refresh_selection() -> void:
 		if not enemy.alive:
 			sprite.modulate = Color(data.tint.r, data.tint.g, data.tint.b, alpha)
 			name_label.modulate = Color(0.6, 0.6, 0.6)
-		elif i == _selected and _slots.size()>1:
-			sprite.modulate = Color(data.tint.r * 1.08, data.tint.g * 1.08, data.tint.b * 0.85, alpha)
+		elif i == _selected:
+			sprite.modulate = Color(data.tint.r * 1.15, data.tint.g * 1.15, data.tint.b * 0.85, alpha)
 			name_label.modulate = Color(1.0, 0.92, 0.45)
 		else:
 			sprite.modulate = Color(data.tint.r, data.tint.g, data.tint.b, alpha)
@@ -496,19 +495,16 @@ func _on_turn_changed(_turn: CombatManager.Turn) -> void:
 	_refresh_skill_buttons()
 
 func _play_attack(sprite: AnimatedSprite2D, animation: StringName = &"Attack") -> void:
-	var shift: float = sprite.get_meta("attack_offset_y", 0.0)
 	AudioManager.play_sfx(&"attack_player" if sprite == _player_sprite else &"attack_enemy", 0.08)
 	if sprite.sprite_frames != null and not sprite.sprite_frames.has_animation(animation):
 		animation = &"Attack"
 	if sprite.sprite_frames != null and sprite.sprite_frames.has_animation(animation):
 		var frames := sprite.sprite_frames.get_frame_count(animation)
 		var fps := maxf(sprite.sprite_frames.get_animation_speed(animation), 1.0)
-		sprite.offset.y = shift          # <-- add: apply the shift
 		sprite.play(animation)
 		await get_tree().create_timer(frames / fps, false).timeout
 	else:
 		await get_tree().create_timer(0.45, false).timeout
-	sprite.offset.y = 0.0                # <-- add: reset after the attack
 	if sprite.sprite_frames != null and sprite.sprite_frames.has_animation("Idle"):
 		sprite.play("Idle")
 
@@ -590,14 +586,29 @@ func _run_enemy_phase() -> void:
 		var enemy: Enemy = slot["enemy"]
 		if not enemy.alive:
 			continue
-		await _play_attack(slot["sprite"])
-		_manager.enemy_attack(enemy)
-		if _manager.turn == CombatManager.Turn.FINISHED:
-			return
-		_manager.enemy_end_turn(enemy)   # its statuses tick (may kill it)
-		if _manager.turn == CombatManager.Turn.FINISHED:
-			return
-		await get_tree().create_timer(0.2, false).timeout
+		var hit_count := enemy.intent.hit_count
+		for hit_index in range(hit_count):
+			if not enemy.alive:
+				break
+
+			await _play_attack(slot["sprite"])
+			_manager.enemy_attack(enemy)
+
+			if _manager.turn == CombatManager.Turn.FINISHED:
+				return
+
+			# Small pause between swings makes every Flurry hit readable.
+			if hit_index < hit_count - 1:
+				await get_tree().create_timer(0.12, false).timeout
+
+		# The enemy's turn is over: its statuses tick exactly once, after all of
+		# its hits (so a Drowsy flurry stays Drowsy for every swing). The tick may
+		# kill it, and the last enemy dying ends the fight.
+		if enemy.alive:
+			await get_tree().create_timer(0.2, false).timeout
+			_manager.enemy_end_turn(enemy)
+			if _manager.turn == CombatManager.Turn.FINISHED:
+				return
 	_manager.end_enemy_round()
 	if _manager.turn == CombatManager.Turn.PLAYER_TURN:
 		_menu.visible = true
@@ -606,6 +617,13 @@ func _on_combat_finished(player_won: bool) -> void:
 	_update_turn_label()
 	_menu.visible = false
 	if player_won:
+		# Completing a boss encounter ends the run and enables the dungeon-clear screen.
+		var encounter := GameState.current_encounter()
+		for enemy_data in encounter.enemies:
+			if enemy_data.is_boss:
+				GameState.run_complete = true
+				break
+				
 		# Enemies fade out as they die (see _on_enemy_health_changed).
 		_award_rewards()
 		await get_tree().create_timer(2, false).timeout   # let the XP bar settle
@@ -616,8 +634,6 @@ func _on_combat_finished(player_won: bool) -> void:
 	tween.tween_property(_fade, "color:a", 1.0, 0.4)
 	await tween.finished
 	if player_won:
-		if GameState.map.nodes[GameState.current_node].type == "boss":
-			GameState.run_complete = true
 		GameState.change_state(GameState.State.VICTORY)
 	else:
 		GameState.change_state(GameState.State.DEATH)

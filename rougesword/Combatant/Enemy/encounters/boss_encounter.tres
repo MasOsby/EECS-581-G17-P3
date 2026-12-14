@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EncounterData" format=3 uid="uid://bi5gb5dchj8n4"]
+
+[ext_resource type="Script" uid="uid://bqtlondcgoc38" path="res://Combatant/Enemy/data/enemy_data.gd" id="1_iwo7q"]
+[ext_resource type="Script" uid="uid://c6lptensfxngg" path="res://Combatant/Enemy/encounters/encounter_data.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://co2adhti26i32" path="res://Combatant/Enemy/data/enemy_boss.tres" id="2_boss"]
+
+[resource]
+script = ExtResource("1_script")
+encounter_name = "The Warden"
+enemies = Array[ExtResource("1_iwo7q")]([ExtResource("2_boss")])
+difficulty = 9.0

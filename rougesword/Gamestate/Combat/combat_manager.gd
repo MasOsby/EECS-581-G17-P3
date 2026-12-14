@@ -114,7 +114,7 @@ func end_player_turn() -> void:
 func enemy_attack(attacker: Enemy) -> void:
 	if turn != Turn.ENEMY_TURN or attacker == null or not attacker.alive or not player.alive:
 		return
-	attacker.act(player)
+	attacker.intent.execute_hit(attacker, player)
 	if not player.alive:
 		_finish(false)
 	elif all_enemies_dead():

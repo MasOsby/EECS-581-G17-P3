@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://co2adhti26i32"]
+
+[ext_resource type="Script" uid="uid://bqtlondcgoc38" path="res://Combatant/Enemy/data/enemy_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+enemy_name = "The Warden"
+health = 30
+base_damage = 6
+scene_path = "uid://m4i4g7fbdhso"
+sprite_scale = Vector2(0.45, 0.45)
+difficulty_cost = 9.0
+hover_height = -10.0
+is_boss = true
+attack_offset_y = -48.0
+gold_reward = 50
+xp_reward = 75

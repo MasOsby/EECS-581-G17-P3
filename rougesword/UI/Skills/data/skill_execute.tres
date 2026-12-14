@@ -7,8 +7,8 @@
 script = ExtResource("1_skill")
 skill_id = &"execute"
 display_name = "Execute"
-description = "Finish off a target at 30% health or less. Otherwise a normal hit."
+description = "Finish off a target at 50% health or less. Otherwise a normal hit. Doesn't execute the boss."
 icon = ExtResource("2_icon")
 energy_cost = 3
 cooldown = 4
-execute_threshold = 0.3
+execute_threshold = 0.5

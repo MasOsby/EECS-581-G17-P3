@@ -37,7 +37,7 @@ func targets_enemies() -> bool:
 ## The user's flat attack bonus (relics) is added before drowsy scales it, and
 ## is not multiplied by damage_multiplier.
 func damage_against(user: Combatant, target: Combatant) -> int:
-	if execute_threshold > 0.0 and target.health <= int(ceil(target.max_health * execute_threshold)):
+	if execute_threshold > 0.0 and not (target is BossEnemy) and target.health <= int(ceil(target.max_health * execute_threshold)):
 		return target.health
 	var dealt := floori((user.base_damage * damage_multiplier + user.attack_bonus()) * user.damage_factor())
 	return maxi(0 if user.has_status(Status.DROWSY) else 1, dealt)
