@@ -7,10 +7,10 @@
 
 Accreditation:
  - Music & SFX
-   - "Video Dungeon Boss" Kevin MacLeod [incompetech.com](incompetech.com)
+   - "Video Dungeon Boss" Kevin MacLeod [incompetech.com](https://incompetech.com/music/royalty-free/music.html)
 Licensed under Creative Commons: By Attribution 4.0 License
 http://creativecommons.org/licenses/by/4.0/
-   - "Video Dungeon Crawl" Kevin MacLeod [incompetech.com](incompetech.com)
+   - "Video Dungeon Crawl" Kevin MacLeod [incompetech.com](https://incompetech.com/music/royalty-free/music.html)
 Licensed under Creative Commons: By Attribution 4.0 License
 http://creativecommons.org/licenses/by/4.0/
    - SFX created using [sfxr.me](sfxr.me)
