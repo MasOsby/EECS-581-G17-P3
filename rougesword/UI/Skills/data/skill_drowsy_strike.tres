@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="SkillData" format=3]
+[gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://bdkovcprp1aj0"]
 
-[ext_resource type="Script" path="res://UI/Skills/data/skill_data.gd" id="1_skill"]
-[ext_resource type="Texture2D" path="res://UI/Skills/Special/DrowsyStrike.tres" id="2_icon"]
+[ext_resource type="Script" uid="uid://b26bi228b0phu" path="res://UI/Skills/data/skill_data.gd" id="1_skill"]
+[ext_resource type="Texture2D" uid="uid://clnt1lyxb46m" path="res://UI/Skills/Special/DrowsyStrike.tres" id="2_icon"]
 
 [resource]
 script = ExtResource("1_skill")
@@ -9,12 +9,7 @@ skill_id = &"drowsy_strike"
 display_name = "Drowsy Strike"
 description = "A normal hit that makes the target drowsy (2 drowsy). Drowsy enemies deal half damage."
 icon = ExtResource("2_icon")
-point_cost = 1
+energy_cost = 3
 cooldown = 3
-damage_multiplier = 1.0
-hits = 1
-hits_all_enemies = false
-execute_threshold = 0.0
-animation = &"Attack"
 status_id = &"drowsy"
 status_stacks = 2

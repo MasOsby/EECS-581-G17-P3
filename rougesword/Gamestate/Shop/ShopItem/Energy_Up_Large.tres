@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://b67gloe17b3ak"]
+
+[ext_resource type="Texture2D" uid="uid://c6qv6qnesx1ig" path="res://assets/UI/Shop/Items/Energy_Up_Large.tres" id="1_3n4qq"]
+[ext_resource type="Script" uid="uid://bjmartpa153wh" path="res://UI/HUD/Inventory/Item/item_data.gd" id="1_n8it3"]
+
+[resource]
+script = ExtResource("1_n8it3")
+item_name = "Large Energy Potion"
+icon = ExtResource("1_3n4qq")
+price = 10
+type = 2
+energy_gain = 3
+description = "Gain 3 energy."
+metadata/_custom_type_script = "uid://bjmartpa153wh"

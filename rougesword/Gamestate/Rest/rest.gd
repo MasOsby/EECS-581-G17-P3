@@ -39,6 +39,8 @@ func _ready() -> void:
 	xp_button.pressed.connect(_on_xp_pressed)
 	box.add_child(xp_button)
 
+	CompendiumButton.attach(self, Vector2(606, 446))
+
 
 
 func _refresh_info() -> void:

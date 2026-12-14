@@ -37,6 +37,12 @@ func _ready() -> void:
 		GameState.start_run(int(text) if text.is_valid_int() and int(text) >= 0 else -1))
 	box.add_child(play)
 
+	var compendium := Button.new()
+	compendium.text = "Compendium"
+	compendium.custom_minimum_size = Vector2(160, 40)
+	compendium.pressed.connect(func(): Compendium.open(self))
+	box.add_child(compendium)
+
 	var quit := Button.new()
 	quit.text = "Exit"
 	quit.custom_minimum_size = Vector2(160, 40)

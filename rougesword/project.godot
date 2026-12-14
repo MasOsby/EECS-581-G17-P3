@@ -23,6 +23,8 @@ config/icon="res://icon.svg"
 
 GameState="*res://Gamestate/game_state.gd"
 SceneManager="*res://Gamestate/scene_manager.gd"
+AudioManager="*res://Audio/audio_manager.gd"
+FpsCounter="*res://Audio/fps_counter.gd"
 
 [display]
 

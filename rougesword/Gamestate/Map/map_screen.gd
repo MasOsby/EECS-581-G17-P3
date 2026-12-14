@@ -129,6 +129,8 @@ func _build_overlay() -> void:
 	_toast.size = Vector2(640, 30)
 	add_child(_toast)
 
+	CompendiumButton.attach(self, Vector2(610, 0))   # top bar, right end
+
 	_fade = ColorRect.new()
 	_fade.color = Color(0, 0, 0, 0)
 	_fade.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -242,6 +244,8 @@ func _arrive(id: int) -> void:
 			GameState.change_state(GameState.State.COMBAT)
 		"rest":
 			GameState.change_state(GameState.State.REST)
+		"shop":
+			GameState.change_state(GameState.State.SHOP)
 		_:
 			# Shops aren't built yet (Sprint 3): show a note and move on.
 			_refresh()

@@ -1,20 +1,15 @@
-[gd_resource type="Resource" script_class="SkillData" format=3]
+[gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://bqvwhx6sye67g"]
 
-[ext_resource type="Script" path="res://UI/Skills/data/skill_data.gd" id="1_skill"]
-[ext_resource type="Texture2D" path="res://UI/Skills/Special/PoisonStrike.tres" id="2_icon"]
+[ext_resource type="Script" uid="uid://b26bi228b0phu" path="res://UI/Skills/data/skill_data.gd" id="1_skill"]
+[ext_resource type="Texture2D" uid="uid://yb4vu57jqh5e" path="res://UI/Skills/Special/PoisonStrike.tres" id="2_icon"]
 
 [resource]
 script = ExtResource("1_skill")
 skill_id = &"poison_strike"
 display_name = "Poison Strike"
-description = "A normal hit that poisons the target (2 poison). Poison burns through block."
+description = "A normal hit that poisons the target (2 poison). Poison hits through block."
 icon = ExtResource("2_icon")
-point_cost = 1
+energy_cost = 3
 cooldown = 3
-damage_multiplier = 1.0
-hits = 1
-hits_all_enemies = false
-execute_threshold = 0.0
-animation = &"Attack"
 status_id = &"poison"
 status_stacks = 2

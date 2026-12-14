@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="RelicData" format=3 uid="uid://1uidisbflu8d"]
+
+[ext_resource type="Script" uid="uid://d1hdkgsmkh8pm" path="res://Relics/relic_data.gd" id="1_relic"]
+[ext_resource type="Texture2D" uid="uid://bpwkfnv3dyh38" path="res://assets/UI/Icons.png" id="2_icons"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_free"]
+atlas = ExtResource("2_icons")
+region = Rect2(224, 4352, 32, 32)
+filter_clip = true
+
+[resource]
+script = ExtResource("1_relic")
+relic_id = &"free_reroll_relic"
+display_name = "Merchant's Amulet"
+description = "One free shop reroll every time you visit a shop."
+icon = SubResource("AtlasTexture_free")
+price = 12
+effect = 6

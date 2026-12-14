@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bndxkio5r0mos"]
+
+[ext_resource type="Script" uid="uid://bjmartpa153wh" path="res://UI/HUD/Inventory/Item/item_data.gd" id="1_6id2i"]
+[ext_resource type="Texture2D" uid="uid://bo4ckiinipkxv" path="res://assets/UI/Shop/Items/Energy_Up_Small.tres" id="1_t4lur"]
+
+[resource]
+script = ExtResource("1_6id2i")
+item_name = "Small Energy Potion"
+icon = ExtResource("1_t4lur")
+price = 4
+type = 2
+energy_gain = 1
+description = "Gain 1 Energy."
+metadata/_custom_type_script = "uid://bjmartpa153wh"

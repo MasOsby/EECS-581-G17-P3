@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://65avd5d3kbvp"]
+
+[ext_resource type="Script" uid="uid://bjmartpa153wh" path="res://UI/HUD/Inventory/Item/item_data.gd" id="1_gpbrk"]
+[ext_resource type="Texture2D" uid="uid://bqv2ilq2bahhj" path="res://assets/UI/Shop/Items/Potion_Big.tres" id="1_j1n78"]
+
+[resource]
+script = ExtResource("1_gpbrk")
+item_name = "Large Health Potion"
+icon = ExtResource("1_j1n78")
+price = 10
+health_gain = 20
+description = "Restores 20 health."
+metadata/_custom_type_script = "uid://bjmartpa153wh"

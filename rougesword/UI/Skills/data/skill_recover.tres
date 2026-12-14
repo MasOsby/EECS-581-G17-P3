@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://UI/Skills/data/skill_data.gd" id="1_skill"]
+[ext_resource type="Texture2D" path="res://UI/Skills/Defense/Cleanse.tres" id="2_icon"]
+
+[resource]
+script = ExtResource("1_skill")
+skill_id = &"recover"
+display_name = "Recover"
+description = "Recover 4 HP. Healing is halved while on fire."
+icon = ExtResource("2_icon")
+energy_cost = 2
+cooldown = 3
+hits = 0
+animation = &""
+block_amount = 0
+heal_amount = 4
+grants_parry = false

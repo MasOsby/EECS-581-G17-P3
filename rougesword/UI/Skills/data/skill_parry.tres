@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://UI/Skills/data/skill_data.gd" id="1_skill"]
+[ext_resource type="Texture2D" path="res://UI/Skills/Defense/Parry.tres" id="2_icon"]
+
+[resource]
+script = ExtResource("1_skill")
+skill_id = &"parry"
+display_name = "Parry"
+description = "Negate the next attack against you and send it back at its attacker, damage and statuses included. Lasts until your next turn."
+icon = ExtResource("2_icon")
+energy_cost = 3
+cooldown = 3
+hits = 0
+animation = &""
+block_amount = 0
+heal_amount = 0
+grants_parry = true

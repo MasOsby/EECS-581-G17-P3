@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillData" format=3 uid="uid://dehdjoh4ptc1y"]
+
+[ext_resource type="Script" uid="uid://b26bi228b0phu" path="res://UI/Skills/data/skill_data.gd" id="1_skill"]
+
+[resource]
+script = ExtResource("1_skill")
+skill_id = &"basic_block"
+display_name = "Basic Block"
+description = "Brace yourself, blocking 1 damage until your next turn. Poison ignores block."
+cooldown = 0
+hits = 0
+animation = &""
+block_amount = 1
